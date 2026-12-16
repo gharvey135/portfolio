@@ -90,14 +90,24 @@ def from_venue(v):
 by_cat = {}
 for e in entries: by_cat.setdefault(e['cat'], []).append(e)
 
+# Design studies are concepts, not shipped work: keep them, but below everything that shipped.
+def is_study(e): return dec(e['where']).startswith('Design concept')
+studies = [e for e in entries if is_study(e)]
+for k in by_cat: by_cat[k] = [e for e in by_cat[k] if not is_study(e)]
+# Lead client delivery with the two-way integration.
+CLIENT_ORDER = ['salesforce-productboard-two-way-sync', 'spark-ai-workflow-orchestration',
+                'legacy-data-migration-automation', 'geolocation-radius-validation']
+by_cat['clients'].sort(key=lambda e: CLIENT_ORDER.index(e['title']) if e['title'] in CLIENT_ORDER else 99)
+
 SECTIONS = [
+ ("production", "Personal projects", "Systems I built and run",
+  "Built for the two Austin venues I co-own. I host them, watch them and fix them, and they run there now. "
+  "The code and the live demos are public.",
+  [from_venue(v) for v in VENUES]),
  ("clients", "Client delivery", "Shipped to enterprise customers",
-  "Scoped, built, taken to production, and handed to their team to run. "
+  "Scoped, built, and taken to production for enterprise customers. "
   "Mock data or changed names are used throughout for privacy where necessary.",
   [from_entry(e) for e in by_cat.get('clients', [])]),
- ("production", "Personal projects", "Systems I built and run",
-  "Built for the two Austin venues I co-own, and running there now. The code and the live demos are public.",
-  [from_venue(v) for v in VENUES]),
  ("solutions", "Internal tools", "Tools I built to do the job better",
   "Built between engagements, for scoping, account reviews, and integration debugging. "
   "Each one turns a task that used to need a senior engineer into something a team can run.",
@@ -109,9 +119,45 @@ SECTIONS = [
  ("personal", "Side builds", "Problems I had, solved end to end",
   "Built for myself rather than tolerated.",
   [from_entry(e) for e in by_cat.get('personal', [])]),
+ ("studies", "Design studies", "Concepts, not shipped",
+  "Working prototypes of patterns I would bring to a team. Not deployed for a customer.",
+  [from_entry(e) for e in studies]),
 ]
 
-secs = ''
+RUNIT = [
+ ("Secrets stay server side", "#b-requirements-to-architecture-translator",
+  "The live AI buttons on this page call a serverless function. The API key is an environment variable and never reaches the browser.",
+  "This site"),
+ ("Store the least data possible", "#b-hr-compliance-automation",
+  "The compliance tracker records presence flags only. It never stores ID numbers or dates of birth and never opens the scans, enforced in tests.",
+  "Employee records"),
+ ("Integrations that fail safely", "https://github.com/gharvey135/integration-patterns",
+  "Signature verification, idempotency keys, retry with backoff, rate limits and a circuit breaker, each written as tests.",
+  "integration-patterns"),
+ ("A person approves what matters", "#b-legacy-data-migration-automation",
+  "Questionable records go to a review queue with the reason attached, and reminder emails are drafted, never sent on their own.",
+  "Human in the loop"),
+ ("Every decision leaves a trail", "#b-venue-integration",
+  "The matcher stores why it paired every booking with a check, and the migration logs every record it moved or rejected.",
+  "Audit trail"),
+ ("The numbers prove themselves", "#b-venue-table-spend-demo",
+  "A reconciliation command checks the pull is complete and the money adds up, because the vendor API has no summary to compare against.",
+  "Reconciliation"),
+]
+def _runit(t, href, d, m):
+    ext = '' if href.startswith('#') else ' target="_blank" rel="noopener"'
+    return (f'<a class="repo" data-rv href="{href}"{ext}><div class="repo-n">{t}</div>'
+            f'<p class="repo-d">{d}</p><div class="repo-m"><span>{m}</span></div></a>')
+
+secs = f'''
+<section class="sec" id="runit"><div class="wrap">
+  <div class="sec-head" data-rv>
+    <div class="sec-tag">How I run it<span>{len(RUNIT)}</span></div>
+    <h2>Security, hosting and keeping it live</h2>
+    <p class="sec-note">I host what I build, work through a firm's IT and security questions myself, and fix what breaks. These are the habits, and the builds that show them.</p>
+  </div>
+  <div class="repos">{''.join(_runit(*r) for r in RUNIT)}</div>
+</div></section>'''
 for sid, eyebrow, title, note, cards in SECTIONS:
     secs += f'''
 <section class="sec" id="{sid}"><div class="wrap">
@@ -138,8 +184,9 @@ secs += f'''
   <div class="repos">{repos}</div>
 </div></section>'''
 
-NAV = [("clients","client delivery"),("production","personal projects"),("solutions","internal tools"),
-       ("operations","back office"),("personal","side builds"),("code","open source")]
+NAV = [("runit","how I run it"),("production","systems I run"),("clients","client delivery"),
+       ("solutions","internal tools"),("operations","back office"),("personal","side builds"),
+       ("studies","design studies"),("code","open source")]
 nav = ''.join(f'<a href="#{i}">{l}</a>' for i, l in NAV)
 
 HERO_MAP = flow({
@@ -148,23 +195,23 @@ HERO_MAP = flow({
     [{"label": "CRM and support", "sub": "Salesforce, HubSpot, Zendesk", "icon": "cloud"},
      {"label": "Payments and POS", "sub": "Toast, Melio, billing", "icon": "receipt"},
      {"label": "Files and spreadsheets", "sub": "Dropbox, Google Workspace", "icon": "folder"}],
-    [{"label": "Design and build the join", "sub": "discovery through launch", "icon": "gear"},
+    [{"label": "Design and build the join", "sub": "discovery through go-live", "icon": "gear"},
      {"label": "Add AI where it pays", "sub": "with a person in the loop", "icon": "robot"}],
     [{"label": "One set of numbers", "sub": "that everyone agrees on", "icon": "database"},
      {"label": "Reports people read", "sub": "answers, not raw exports", "icon": "chart"},
-     {"label": "A team that runs it", "sub": "without needing me", "icon": "person"}],
+     {"label": "Systems that stay up", "sub": "hosted, monitored, fixed by me", "icon": "person"}],
   ],
   "caption": "The shape of most of my work",
 })
 
-STAGES = ["Discovery", "Architecture", "Build", "Launch", "Handoff"]
+STAGES = ["Discovery", "Build", "Launch", "Run", "Improve"]
 stages = ''.join(
   f'<li><span class="st-n">{i+1}</span><span class="st-t">{t}</span></li>'
   for i, t in enumerate(STAGES))
 
 DESC = ("Georgia Harvey. Eight years of enterprise integrations and AI workflows: solutions architecture, "
-        "sales engineering, and forward deployed delivery, discovery through handoff. Client delivery, "
-        "systems I run, and open source, with the code.")
+        "sales engineering, and forward deployed delivery, from discovery to running it in production. "
+        "Client delivery, systems I host and run, and open source, with the code.")
 
 page = f'''<!doctype html>
 <html lang="en">
@@ -197,7 +244,7 @@ page = f'''<!doctype html>
   <div class="eyebrow"><span class="wave" role="img" aria-label="waving hand">&#128075;</span>Hi y&#8217;all, I am</div>
   <h1 class="name">Georgia</h1>
   <p class="lede">I sit between the people with the problem and the systems that could solve it, and I <em>make sure to connect the two as the part in the middle</em>.</p>
-  <p class="sub">Eight years of connecting systems, building the pieces that make them work together, and connecting the dots on client solutions that are forward looking, not just short term. Every build below opens up to show the architecture, the decisions, and usually a prototype you can run right here.</p>
+  <p class="sub">Eight years of connecting systems and building the pieces that make them work together, then hosting, monitoring and fixing them once they are live. I answer the IT and security questions myself and fix what breaks without waiting for an engineer. Every build below opens up to show the architecture, the decisions, and usually a prototype you can run right here.</p>
   <div class="links">
     <a class="lk primary" href="mailto:gharvey135@gmail.com">{MAIL}gharvey135@gmail.com</a>
     <a class="lk" href="https://github.com/gharvey135" target="_blank" rel="noopener">{ICON["code"]}GitHub</a>
@@ -219,7 +266,7 @@ page = f'''<!doctype html>
 <footer><div class="foot">
   <div class="foot-p">$ echo $CONTACT</div>
   <h3>Happy to walk through any of it live.</h3>
-  <p>Architecture, code, or the parts that went wrong first. Austin, TX and open to remote.</p>
+  <p>Architecture, code, or the parts that went wrong first. Based in Austin, TX and open to relocating to London.</p>
   <div class="links">
     <a class="lk primary" href="mailto:gharvey135@gmail.com">{MAIL}gharvey135@gmail.com</a>
     <a class="lk" href="https://github.com/gharvey135" target="_blank" rel="noopener">{ICON["code"]}github.com/gharvey135</a>

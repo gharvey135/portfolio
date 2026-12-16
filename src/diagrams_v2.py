@@ -87,7 +87,7 @@ DGM = {
         ],
         [
             {"label": "Weekly summary", "sub": "split by product area", "icon": "document"},
-            {"label": "Their team runs it", "sub": "handed over, not hosted", "icon": "person"},
+            {"label": "Their team extends it", "sub": "trained after go-live", "icon": "person"},
         ],
     ],
     "caption": "Thousands of comments a month, all read",

@@ -152,3 +152,12 @@
 .consol-out .cx-sum{margin:12px 0 0;font:13px var(--mono);color:var(--tx-2)}
 .consol-out .cx-sum b{color:var(--live)}
 @media(max-width:620px){.consol-out .cx{grid-template-columns:1fr}}
+
+#gap-list{display:grid;gap:6px}
+.gap-row{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:12px;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-size:14px;color:var(--text)}
+.gap-check{width:20px;height:20px;border-radius:5px;border:1.5px solid var(--border);background:transparent;cursor:pointer;padding:0;display:grid;place-items:center}
+.gap-check.on{background:var(--mint);border-color:var(--mint)}
+.gap-check.on::after{content:"";width:9px;height:5px;border-left:2px solid #0b0c10;border-bottom:2px solid #0b0c10;transform:translateY(-1px) rotate(-45deg)}
+.gap-sev{font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.gap-sev.high{color:var(--red);background:color-mix(in srgb,var(--red) 14%,transparent)}
+.gap-sev.med{color:var(--amber);background:color-mix(in srgb,var(--amber) 14%,transparent)}

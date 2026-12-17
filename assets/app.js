@@ -35,7 +35,7 @@ function swipeCard(dir){
 renderSwipe();
 const pipeSteps = ["Ingest","Clean & Normalize","Classify","Summarize","Deliver"];
 const pipeRow = document.getElementById('pipe-row');
-pipeSteps.forEach((s,i)=>{
+if (pipeRow) pipeSteps.forEach((s,i)=>{
   const el = document.createElement('div');
   el.className = 'pipe-step';
   el.id = 'pstep-'+i;
@@ -176,7 +176,7 @@ function renderDoc(){
   document.getElementById('dg-name-out').style.color = color;
   document.getElementById('dg-bar-out').style.background = color;
 }
-renderDoc();
+if (document.getElementById('dg-name')) renderDoc();
 function renderBoard(){
   const arr = parseFloat(document.getElementById('bd-arr').value) || 0;
   const churn = parseFloat(document.getElementById('bd-churn').value) || 0;
@@ -228,7 +228,7 @@ function renderRenewals(){
   });
   document.getElementById('ren-table').innerHTML = html;
 }
-renderRenewals();
+if (document.getElementById('ren-table')) renderRenewals();
 /* Clients - delivered digest output */
 function runDigest(){
   const out = document.getElementById('digest-out');
@@ -477,12 +477,12 @@ async function runLiveReq(){
 })();
 /* SA3 - gap scorecard */
 const gaps = [
-  {name:"SSO enforced across all users", sev:"high", on:true},
-  {name:"Automated offboarding / deprovisioning", sev:"high", on:false},
-  {name:"Cost-center mapping to finance system", sev:"med", on:false},
-  {name:"MFA required for admin roles", sev:"high", on:true},
-  {name:"Integration error alerting configured", sev:"med", on:false},
-  {name:"Role-based access bundles defined", sev:"med", on:true}
+  {name:"Single sign-on for every user", sev:"high", on:true},
+  {name:"Leavers lose access automatically", sev:"high", on:false},
+  {name:"Two-factor login for admins", sev:"high", on:true},
+  {name:"Costs mapped to the finance system", sev:"med", on:false},
+  {name:"Alerts when an integration fails", sev:"med", on:false},
+  {name:"Access granted by role", sev:"med", on:true}
 ];
 function renderGaps(){
   const list = document.getElementById('gap-list');
@@ -490,7 +490,7 @@ function renderGaps(){
   gaps.forEach((g,i)=>{
     const row = document.createElement('div');
     row.className = 'gap-row';
-    row.innerHTML = `<div class="gap-check ${g.on?'on':''}" onclick="toggleGap(${i})"></div><span>${g.name}</span><span class="gap-sev ${g.sev}">${g.sev==='high'?'high risk':'medium'}</span>`;
+    row.innerHTML = `<button type="button" class="gap-check ${g.on?'on':''}" onclick="toggleGap(${i})" aria-pressed="${g.on}" aria-label="${g.name}"></button><span class="gap-n">${g.name}</span><span class="gap-sev ${g.sev}">${g.sev==='high'?'High risk':'Medium'}</span>`;
     list.appendChild(row);
   });
   const total = gaps.length;
@@ -499,8 +499,8 @@ function renderGaps(){
   const score = Math.round((inPlace/total)*100);
   const scoreColor = score>=80?'var(--mint)':score>=50?'var(--amber)':'var(--red)';
   document.getElementById('gap-score').innerHTML =
-    `Agent readiness score: <span style="color:${scoreColor}">${score}%</span> · ${inPlace}/${total} best practices in place` +
-    (openHigh?` · <span style="color:var(--red)">agent flagged ${openHigh} high-risk gap${openHigh>1?'s':''} to prioritize</span>`:` · <span style="color:var(--mint)">no high-risk gaps found</span>`);
+    `Readiness <span style="color:${scoreColor}">${score}%</span>, ${inPlace} of ${total} in place. ` +
+    (openHigh?`<span style="color:var(--red)">Fix first: ${openHigh} high-risk gap${openHigh>1?'s':''}.</span>`:`<span style="color:var(--mint)">No high-risk gaps left.</span>`);
 }
 function toggleGap(i){ gaps[i].on = !gaps[i].on; renderGaps(); }
 renderGaps();

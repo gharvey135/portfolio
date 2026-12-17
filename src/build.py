@@ -112,6 +112,9 @@ def project_card(p):
   {badge}
 </a>'''
 
+# Trimmed to keep the page focused; the entries stay in content.json.
+HIDDEN = {'ai-workflow-orchestration-pipeline', 'internal-ops-document-automation', 'vendor-renewal-radar'}
+entries = [e for e in entries if e['title'] not in HIDDEN]
 by_cat = {}
 for e in entries: by_cat.setdefault(e['cat'], []).append(e)
 
@@ -126,9 +129,9 @@ by_cat['clients'].sort(key=lambda e: CLIENT_ORDER.index(e['title']) if e['title'
 
 SECTIONS = [
  ("production", "In production", "Systems I built and run",
-  "Built for the two Austin venues I co-own, and running there now. I host them, monitor them and fix them. "
+  "Built independently for the two Austin venues I co-own, where staff use them every day. I am now developing them into a single app, so the live links here are working prototypes of that product. "
   "The code and the live pages are public.",
-  [from_venue(v) for v in VENUES]),
+  [from_venue(v) for v in VENUES if v['slug'] != 'venue-integration']),
  ("clients", "Client delivery", "Shipped to enterprise customers",
   "Scoped, built, and taken to production for enterprise customers. "
   "Mock data or changed names are used throughout for privacy where necessary.",
@@ -138,8 +141,8 @@ SECTIONS = [
   "Each one turns a task that used to need a senior engineer into something a team can run.",
   [from_entry(e) for e in by_cat.get('solutions', [])]),
  ("operations", "Back office automation", "The work nobody wants to do twice",
-  "Recurring internal work turned into something that runs on a schedule: documents rebuilt, "
-  "updates drafted, action items chased, renewals flagged before they lapse.",
+  "Recurring internal work turned into something that runs on its own: "
+  "updates drafted, action items chased, and account questions answered from one place.",
   [from_entry(e) for e in by_cat.get('operations', [])]),
  ("personal", "Side builds", "Problems I had, solved end to end",
   "Small tools for problems of my own, built properly rather than put up with.",
@@ -229,6 +232,7 @@ FEATURES = ('<p class="sub-h">Live at The Lobby Social Bar. Open one for the ful
 for sid, eyebrow, title, note, cards in SECTIONS:
     n_items = len(cards) + (len(LOBBY_PROJECTS) + len(VENUE_PROJECTS) if sid == "production" else 0)
     lead = FEATURES if sid == "production" else ''
+    grid = f'<div class="grid">{"".join(cards)}</div>' if cards else ''
     secs += f'''
 <section class="sec" id="{sid}"><div class="wrap">
   <div class="sec-head" data-rv>
@@ -236,9 +240,9 @@ for sid, eyebrow, title, note, cards in SECTIONS:
     <h2>{title}</h2>
     <p class="sec-note">{note}</p>
   </div>{lead}
-  <div class="grid">{''.join(cards)}</div>
+  {grid}
 </div></section>'''
-    if sid == "production": secs += AI_SEC + RUNIT_SEC
+    if sid == "production": secs += AI_SEC
 
 repos = ''.join(
   f'''<a class="repo" data-rv href="https://github.com/gharvey135/{n}" target="_blank" rel="noopener">
@@ -253,11 +257,11 @@ secs += f'''
     <p class="sec-note">Each one runs from a clean clone with no credentials, and ships with continuous integration.</p>
   </div>
   <div class="repos">{repos}</div>
-</div></section>'''
+</div></section>''' + RUNIT_SEC
 
-NAV = [("production","systems I run"),("ai","AI builds"),("runit","security"),("clients","client delivery"),
+NAV = [("production","systems I run"),("ai","AI builds"),("clients","client delivery"),
        ("solutions","internal tools"),("operations","back office"),("personal","side builds"),
-       ("studies","design studies"),("code","open source")]
+       ("studies","design studies"),("code","open source"),("runit","security")]
 nav = ''.join(f'<a href="#{i}">{l}</a>' for i, l in NAV)
 
 HERO_MAP = flow({
@@ -317,7 +321,7 @@ page = f'''<!doctype html>
   <div class="eyebrow"><span class="wave" role="img" aria-label="waving hand">&#128075;</span>Hi y&#8217;all, I am</div>
   <h1 class="name">Georgia</h1>
   <p class="lede">I sit between the people with the problem and the systems that could solve it, and <em>I build the part in the middle</em>.</p>
-  <p class="sub">Eight years across solutions architecture, sales engineering and forward deployed delivery: scoping the problem with the customer, connecting their systems, and building what makes them work together, designed for where the business is going, not just this quarter. Open any build to see its architecture and the decisions behind it. Most client and internal builds include a working prototype you can try here; the systems I run link to their live pages and code.</p>
+  <p class="sub">Eight years of connecting systems, building the pieces that make them work together, and connecting the dots on client solutions that are forward looking, not just short term. Every build below opens up to show the architecture, the decisions, and usually a prototype you can run right here.</p>
   <div class="links">
     <a class="lk primary" href="mailto:gharvey135@gmail.com">{MAIL}gharvey135@gmail.com</a>
     <a class="lk" href="https://github.com/gharvey135" target="_blank" rel="noopener">{ICON["code"]}GitHub</a>
@@ -339,7 +343,7 @@ page = f'''<!doctype html>
 <footer><div class="foot">
   <div class="foot-p">$ echo $CONTACT</div>
   <h3>Happy to walk through any of it live.</h3>
-  <p>Architecture, code, or the parts that went wrong first. Based in Austin, TX and open to relocating to London.</p>
+  <p>Architecture, code, or the parts that went wrong first. Based in Austin, TX and open to relocation.</p>
   <div class="links">
     <a class="lk primary" href="mailto:gharvey135@gmail.com">{MAIL}gharvey135@gmail.com</a>
     <a class="lk" href="https://github.com/gharvey135" target="_blank" rel="noopener">{ICON["code"]}github.com/gharvey135</a>

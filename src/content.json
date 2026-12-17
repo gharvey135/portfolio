@@ -45,7 +45,7 @@
    "Findings render as a ranked scorecard that becomes the agenda for the customer's architecture review."
   ],
   "why": "Built at Productboard to make account reviews objective and scalable. Instead of a static checklist, the agent reasons about each account's actual config: the same review an SA would run, on every account.",
-  "proto": "<div class=\"proto-box\">\n          <div class=\"proto-label\">&#9656; try it: check what's in place, watch the agent score it</div>\n          <div id=\"gap-list\"></div>\n          <div class=\"gap-score\" id=\"gap-score\"></div>\n        </div>\n        <div class=\"proto-box\">\n          <div class=\"proto-label\">&#9656; try it: describe a real config, let the agent find the gaps</div>\n          <div class=\"field\"><label>Describe what's configured</label><textarea id=\"agent-config-in\" rows=\"3\">SSO is on for most users but three admin accounts still use passwords. No automated offboarding: IT disables accounts manually when HR notifies them. Cost centers aren't mapped to departments yet.</textarea></div>\n          <button class=\"proto-btn primary\" id=\"gap-live-btn\" onclick=\"runGapAgentLive()\" style=\"margin-top:8px;\">&#10022; Run the agent live with Claude</button>\n          <div class=\"spec-out\" id=\"gap-live-out\" style=\"display:none;\"></div>\n          <div class=\"proto-note\" id=\"gap-live-note\">This calls a real Claude agent on the config you describe. One live call per session.</div></div>"
+  "proto": "<div class=\"proto-box\">\n          <div class=\"proto-label\">&#9656; try it: tick what this customer already has, and the agent scores the setup</div>\n          <div id=\"gap-list\"></div>\n          <div class=\"gap-score\" id=\"gap-score\"></div>\n        </div>\n        <div class=\"proto-box\">\n          <div class=\"proto-label\">&#9656; try it: describe a real config, let the agent find the gaps</div>\n          <div class=\"field\"><label>Describe what's configured</label><textarea id=\"agent-config-in\" rows=\"3\">SSO is on for most users but three admin accounts still use passwords. No automated offboarding: IT disables accounts manually when HR notifies them. Cost centers aren't mapped to departments yet.</textarea></div>\n          <button class=\"proto-btn primary\" id=\"gap-live-btn\" onclick=\"runGapAgentLive()\" style=\"margin-top:8px;\">&#10022; Run the agent live with Claude</button>\n          <div class=\"spec-out\" id=\"gap-live-out\" style=\"display:none;\"></div>\n          <div class=\"proto-note\" id=\"gap-live-note\">This calls a real Claude agent on the config you describe. One live call per session.</div></div>"
  },
  {
   "cat": "solutions",
@@ -100,7 +100,7 @@
   "cat_label": "Solutions Architecture  - 7 builds",
   "title": "customer-health-risk-dashboard",
   "status": "Concept",
-  "body": "One named account, real-looking usage signals, a computed risk score, then <strong>Claude writes the actual talking points</strong> a CSM would bring into the renewal conversation.",
+  "body": "One named account, real-looking usage signals, a computed risk score, then Claude writes the actual talking points a CSM would bring into the renewal conversation.",
   "tags": [
    "Python",
    "Scoring model",

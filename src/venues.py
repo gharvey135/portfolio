@@ -111,7 +111,7 @@ VENUES = [
 REPOS = [
  ("integration-patterns","Seven integration primitives with their edge cases written down as tests: signature verification, idempotency keys, retry with backoff, rate limiting, pagination, circuit breaker, transactional outbox.","TypeScript","75 tests"),
  ("api-contract-diff","Compares two versions of an API description and flags every change that would break the people using it. Exits non-zero so it can block a release.","Python","50 tests"),
- ("data-underwriting-example","Five-stage address intelligence pipeline for insurance underwriting. 466 of 500 deliberately corrupted addresses confirmed with zero manual review.","Python","53 tests"),
+ ("data-underwriting-example","Five-stage address intelligence pipeline for insurance underwriting. Of 500 deliberately corrupted addresses, 304 fully confirmed, 162 confirmed to the building pending a unit check, 34 flagged for a human.","Python","53 tests"),
  ("solutions-playbooks","The documents I actually use across an engagement: discovery question bank with red-flag answers, scoping worksheet, ADRs, runbooks, UAT plans, handoff checklist, escalation playbook.","Markdown","11 docs"),
 ]
 

@@ -45,7 +45,7 @@ VENUES = [
    'The spend page refreshes every minute during service, backs off Toast\'s rate limit, and labels an open tab\'s subtotal as excluding the card surcharge, the same money rule the nightly pipeline uses.',
    'API keys are Worker secrets that never reach the browser; the staff waitlist sits behind a passcode and the spend page behind a private link.',
   ],
-  why="Built for the venue I co-own, and live there now. The booking and waitlist pages are the real ones, so browse but please do not book or join the waitlist; <code>npm run dev:mock</code> in the repo clicks all the way through against a pretend TableList. The live spend page stays private because it shows live sales; the sample is one frozen night with guest names removed and staff names replaced.",
+  why="Built for the venue I co-own, and live there now. The booking and waitlist pages are the real ones. The waitlist is open to try. Please browse the booking page without booking, since it reserves a real table; <code>npm run dev:mock</code> in the repo clicks all the way through against a pretend TableList. The live spend page stays private because it shows live sales; the sample is one frozen night with guest names removed and staff names replaced.",
   links=[("demo","https://lobby-booking.plain-wood-cd17.workers.dev/book","See the live booking page"),
          ("demo","https://lobby-booking.plain-wood-cd17.workers.dev/waitlist","See the live waitlist"),
          ("code","https://github.com/gharvey135/lobby-booking","Booking code"),

@@ -226,8 +226,8 @@ stages = ''.join(
   for i, t in enumerate(STAGES))
 
 DESC = ("Georgia Harvey. Eight years of enterprise integrations and AI workflows: solutions architecture, "
-        "sales engineering, and forward deployed delivery, from discovery to running it in production. "
-        "Client delivery, systems I host and run, and open source, with the code.")
+        "sales engineering, and forward deployed delivery, discovery through handoff. Client delivery, "
+        "systems I run, and open source, with the code.")
 
 page = f'''<!doctype html>
 <html lang="en">

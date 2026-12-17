@@ -203,43 +203,49 @@ SECTIONS = [
 ]
 
 RUNIT = [
- ("Secrets stay server side", "#b-requirements-to-architecture-translator",
-  "The live AI buttons on this page call a serverless function. The API key is an environment variable and never reaches the browser.",
-  "This site"),
- ("Store the least data possible", "#b-hr-compliance-automation",
-  "The compliance tracker records presence flags only. It never stores ID numbers or dates of birth and never opens the scans, enforced in tests.",
-  "Employee records"),
- ("Integrations that fail safely", "https://github.com/gharvey135/integration-patterns",
-  "Signature verification, idempotency keys, retry with backoff, rate limits and a circuit breaker, each written as tests.",
-  "integration-patterns"),
- ("A person approves what matters", "#b-legacy-data-migration-automation",
-  "Questionable records go to a review queue with the reason attached, and reminder emails are drafted, never sent on their own.",
+ ("Designed for the security review",
+  "I answer the customer's security questionnaire and architecture review directly, and design to it from the first call: SSO, role-based access, where data lives, and which vendors touch it.",
+  "Security review"),
+ ("Least privilege, secrets kept server side",
+  "Every service and AI agent gets only the access its job needs, read-only unless it must write. API keys live in server-side secrets, never in code, logs or the browser.",
+  "Access control"),
+ ("Only the data the job needs",
+  "I store flags instead of identifiers, redact personal data before it reaches logs or a model, and decide up front what is kept and for how long.",
+  "Data minimization"),
+ ("A person approves what matters",
+  "Automation drafts and queues; people approve anything that sends, pays, deletes or changes a record of truth. Uncertain cases go to a review queue with the reason attached.",
   "Human in the loop"),
- ("Every decision leaves a trail", "#b-venue-integration",
-  "The matcher stores why it paired every booking with a check, and the migration logs every record it moved or rejected.",
-  "Audit trail"),
- ("The numbers prove themselves", "#b-venue-table-spend-demo",
-  "A reconciliation command checks the pull is complete and the money adds up, because the vendor API has no summary to compare against.",
-  "Reconciliation"),
+ ("Fails safe, recovers on its own",
+  "Built against sandboxes and mocks, with production writes switched on deliberately. Timeouts, retries that cannot double-charge, and circuit breakers keep one failing vendor from taking down the rest.",
+  "Reliability"),
+ ("Traceable, documented, owned",
+  "Audit logs record who changed what and why, and reconciliation proves the numbers are complete. Each system ships with a runbook, and I stay on it after go-live.",
+  "Compliance and operations"),
 ]
-def _runit(t, href, d, m):
-    ext = '' if href.startswith('#') else ' target="_blank" rel="noopener"'
-    return (f'<a class="repo" data-rv href="{href}"{ext}><div class="repo-n">{t}</div>'
-            f'<p class="repo-d">{d}</p><div class="repo-m"><span>{m}</span></div></a>')
+def _runit(t, d, m):
+    return (f'<div class="repo runit" data-rv><div class="repo-n">{t}</div>'
+            f'<p class="repo-d">{d}</p><div class="repo-m"><span>{m}</span></div></div>')
 
 secs = f'''
 <section class="sec" id="runit"><div class="wrap">
   <div class="sec-head" data-rv>
     <div class="sec-tag">How I run it<span>{len(RUNIT)}</span></div>
     <h2>Security, hosting and keeping it live</h2>
-    <p class="sec-note">I host what I build, work through a firm's IT and security questions myself, and fix what breaks. These are the habits, and the builds that show them.</p>
+    <p class="sec-note">How I build for enterprise customers: ready for their security and compliance review before it starts, hosted and monitored, and still owned after go-live.</p>
   </div>
   <div class="repos">{''.join(_runit(*r) for r in RUNIT)}</div>
 </div></section>'''
-def _ai_card(n, d, lang, t):
-    return (f'<a class="repo" data-rv href="https://github.com/gharvey135/{n}" target="_blank" rel="noopener">'
+def _ai_card(n, d, lang, t, run=None, run_label=None):
+    if not run:
+        return (f'<a class="repo" data-rv href="https://github.com/gharvey135/{n}" target="_blank" rel="noopener">'
+                f'<div class="repo-n">{ICON["code"]}{n}</div><p class="repo-d">{d}</p>'
+                f'<div class="repo-m"><span>{lang}</span><span><b>{t}</b></span></div></a>')
+    # Two destinations: the whole card opens the repo, and a button opens the real model output.
+    return (f'<div class="repo repo-x" data-rv>'
+            f'<a class="repo-cover" href="https://github.com/gharvey135/{n}" target="_blank" rel="noopener" aria-label="{n} on GitHub"></a>'
             f'<div class="repo-n">{ICON["code"]}{n}</div><p class="repo-d">{d}</p>'
-            f'<div class="repo-m"><span>{lang}</span><span><b>{t}</b></span></div></a>')
+            f'<div class="repo-m"><span>{lang}</span><span><b>{t}</b></span></div>'
+            f'<a class="repo-run" href="{run}">{run_label} <span aria-hidden="true">→</span></a></div>')
 AI_SEC = f'''
 <section class="sec" id="ai"><div class="wrap">
   <div class="sec-head" data-rv>
@@ -339,7 +345,7 @@ page = f'''<!doctype html>
   <div class="eyebrow"><span class="wave" role="img" aria-label="waving hand">&#128075;</span>Hi y&#8217;all, I am</div>
   <h1 class="name">Georgia</h1>
   <p class="lede">I sit between the people with the problem and the systems that could solve it, and I <em>make sure to connect the two as the part in the middle</em>.</p>
-  <p class="sub">Eight years of connecting systems, building the pieces that make them work together, and connecting the dots on client solutions that are forward looking, not just short term. Every build below opens up to show the architecture, the decisions, and usually a prototype you can run right here.</p>
+  <p class="sub">Eight years of connecting systems, building the pieces that make them work together, and connecting the dots on client solutions that are forward looking, not just short term. Open any build to see its architecture and the decisions behind it. Most client and internal builds include a working prototype you can try here; the systems I run link to their live pages and code.</p>
   <div class="links">
     <a class="lk primary" href="mailto:gharvey135@gmail.com">{MAIL}gharvey135@gmail.com</a>
     <a class="lk" href="https://github.com/gharvey135" target="_blank" rel="noopener">{ICON["code"]}GitHub</a>
@@ -393,4 +399,5 @@ open('../assets/style.css','w').write(_css)
 open('../assets/app.js','w').write(_scr[0])
 if os.path.exists('../assets/toggle.js'): os.remove('../assets/toggle.js')
 open('../index.html','w').write(page)
+import runpages; runpages.build()
 print('index.html', len(page), '| style.css', len(_css), '| app.js', len(_scr[0]))

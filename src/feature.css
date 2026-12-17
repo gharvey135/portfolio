@@ -101,3 +101,19 @@ h4.lt-name{margin:0;font-size:1.06rem;font-weight:600;letter-spacing:-.015em;col
   .lt-bar i:nth-child(2){background:#febc2e}
   .lt-bar i:nth-child(3){background:#28c840}
 }
+
+/* "How I run it": practices, not links, so no hover lift */
+.repo.runit{cursor:default;border-top:2px solid var(--accent-dim)}
+.repo.runit:hover{transform:none;border-color:var(--line-2);background:var(--bg-2)}
+.repo.runit .repo-m span{color:var(--accent)}
+
+/* AI build card with two destinations: the card opens the repo, the button opens the model output */
+.repo-x{position:relative}
+.repo-cover{position:absolute;inset:0;border-radius:inherit;z-index:1}
+.repo-x:hover{border-color:var(--accent);transform:translateY(-3px);background:var(--surface)}
+.repo-run{position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;margin-top:14px;
+  padding:7px 12px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);background:var(--accent-dim);
+  font:500 11.5px var(--mono);text-decoration:none;transition:background .2s var(--ease),color .2s var(--ease)}
+.repo-run:hover{background:var(--accent);color:#08090C}
+.repo-run span{transition:transform .2s var(--ease)}
+.repo-run:hover span{transform:translateX(3px)}

@@ -238,12 +238,7 @@ VENUE_PROJECTS = [
    ("Read-only and gentle on the API", "The only write is the login, cached for the day, so the rate-limited sign-in endpoint is called about once."),
   ],
   gallery=[],
-  limits=[
-   "Minimums come from a file. In production they live in the reservation system, and joining the two is still manual.",
-   "The generated night is 31 orders and 34 checks: enough to carry every edge case, not a load test.",
-   "Payment statuses beyond captured, declined and voided, such as partial refunds, are untested.",
-   "An open check is flagged, not projected, so its total can still grow.",
-  ],
+  limits=[],
   try_note="The demo is the report for one generated night. Switch the spend basis to see how each table's total changes. The repo produces the same report from a clean clone, with no Toast account.",
  ),
  dict(
@@ -274,12 +269,7 @@ VENUE_PROJECTS = [
    ("A blind spot, found and fixed", "The first run listed 3 of 38 staff at one venue, because it built the roster from the paperwork it found. The roster now comes from the schedule, so missing paperwork shows up instead of hiding. The post-mortem is public."),
   ],
   gallery=[],
-  limits=[
-   "The roster still starts from a scheduling export dropped into a folder. Pulling it from the scheduling system's API would remove the last manual step.",
-   "One venue keeps IDs in a folder per person. The scan handles it, but the layout is not yet declared in config or covered by a test.",
-   "Reminders reach the manager by email. Employees are not texted directly.",
-   "Marking someone inactive means editing a sheet cell, which is easy to get wrong.",
-  ],
+  limits=[],
   try_note="The demo shows both venues' sheets, alerts and totals, rendered from a synthetic roster. Switch between Venue A and Venue B to see one code path handle two different layouts.",
  ),
 ]
@@ -315,13 +305,7 @@ AI_PROJECTS = [
    ("A person merges", "By default it writes the diff and the pull request description only. It can open a draft pull request, never merge one."),
   ],
   gallery=[],
-  limits=[
-   "Python and pytest only.",
-   "The benchmark is easy for this model: twelve small repositories with one bug each. A harder set is the next step before the fix rate means much.",
-   "The guardrails were tested with deliberately bad scripted patches. The real model never attempted one.",
-   "Dependency changes always go to a person, which some teams will find too strict.",
-   "A flaky test that passes in the sandbox is reported, not retried or quarantined.",
-  ],
+  limits=[],
   try_note="Read the agent's real output: a CI log carrying planted secrets and an injected instruction, the one-line fix and pull request it wrote, and a case where it declined to patch and asked for a decision instead. The repo runs offline from a clean clone with a scripted model and no API key.",
  ),
  dict(
@@ -354,13 +338,7 @@ AI_PROJECTS = [
    ("Hidden instructions quarantined", "A vendor note tells “AI assistants” to call every deposit refundable. It is never shown to the model, and any citation to it is rejected."),
   ],
   gallery=[],
-  limits=[
-   "The support check compares words, so it rejects some faithful paraphrases. Its misses in the eval were correct answers that restated the question's wrong premise in order to correct it.",
-   "It checks that each sentence is supported, not that it answers the question.",
-   "Hidden-instruction detection is a pattern list. The checker is the backstop.",
-   "The 43 questions were written by the same person as the handbook. They show the mechanics; they are not a benchmark.",
-   "Single-tenant demo: one access token, no single sign-on or per-role document access.",
-  ],
+  limits=[],
   try_note="Browse all 43 questions with the answer that shipped, the passage behind each claim, and every claim the checker removed with its reason. The repo also serves a small page: ask a question, click a citation, and the source opens with the passage highlighted.",
  ),
 ]

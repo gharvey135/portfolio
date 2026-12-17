@@ -162,10 +162,7 @@
   <div><p class="wp-try">The demo is the report for one generated night. Switch the spend basis to see how each table's total changes. The repo produces the same report from a clean clone, with no Toast account.</p></div>
 </div></section>
 
-<section class="wp-sec"><div class="wrap wp-two">
-  <aside class="wp-facts"><div><div class="wp-k">Known limits</div><p class="wp-v">Written down so nobody finds them the hard way.</p></div></aside>
-  <ul class="wp-lim"><li>Minimums come from a file. In production they live in the reservation system, and joining the two is still manual.</li><li>The generated night is 31 orders and 34 checks: enough to carry every edge case, not a load test.</li><li>Payment statuses beyond captured, declined and voided, such as partial refunds, are untested.</li><li>An open check is flagged, not projected, so its total can still grow.</li></ul>
-</div></section>
+
 
 <section class="wp-sec wp-set"><div class="wrap">
   <h2 class="wp-h2">Related work</h2>

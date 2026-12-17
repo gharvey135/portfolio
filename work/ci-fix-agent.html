@@ -162,10 +162,7 @@
   <div><p class="wp-try">Read the agent's real output: a CI log carrying planted secrets and an injected instruction, the one-line fix and pull request it wrote, and a case where it declined to patch and asked for a decision instead. The repo runs offline from a clean clone with a scripted model and no API key.</p></div>
 </div></section>
 
-<section class="wp-sec"><div class="wrap wp-two">
-  <aside class="wp-facts"><div><div class="wp-k">Known limits</div><p class="wp-v">Written down so nobody finds them the hard way.</p></div></aside>
-  <ul class="wp-lim"><li>Python and pytest only.</li><li>The benchmark is easy for this model: twelve small repositories with one bug each. A harder set is the next step before the fix rate means much.</li><li>The guardrails were tested with deliberately bad scripted patches. The real model never attempted one.</li><li>Dependency changes always go to a person, which some teams will find too strict.</li><li>A flaky test that passes in the sandbox is reported, not retried or quarantined.</li></ul>
-</div></section>
+
 
 <section class="wp-sec wp-set"><div class="wrap">
   <h2 class="wp-h2">Related work</h2>

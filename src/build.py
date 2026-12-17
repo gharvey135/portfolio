@@ -260,7 +260,7 @@ page = f'''<!doctype html>
   <div class="eyebrow"><span class="wave" role="img" aria-label="waving hand">&#128075;</span>Hi y&#8217;all, I am</div>
   <h1 class="name">Georgia</h1>
   <p class="lede">I sit between the people with the problem and the systems that could solve it, and I <em>make sure to connect the two as the part in the middle</em>.</p>
-  <p class="sub">Eight years of connecting systems and building the pieces that make them work together, then hosting, monitoring and fixing them once they are live. I answer the IT and security questions myself and fix what breaks without waiting for an engineer. Every build below opens up to show the architecture, the decisions, and usually a prototype you can run right here.</p>
+  <p class="sub">Eight years of connecting systems, building the pieces that make them work together, and connecting the dots on client solutions that are forward looking, not just short term. Every build below opens up to show the architecture, the decisions, and usually a prototype you can run right here.</p>
   <div class="links">
     <a class="lk primary" href="mailto:gharvey135@gmail.com">{MAIL}gharvey135@gmail.com</a>
     <a class="lk" href="https://github.com/gharvey135" target="_blank" rel="noopener">{ICON["code"]}GitHub</a>

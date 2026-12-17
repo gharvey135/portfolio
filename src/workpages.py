@@ -2,7 +2,7 @@
 
 Layout follows a product-portfolio project view: back button, a large centred
 title, the product in a browser frame, role / stack / status beside the
-overview, then highlights, limits and the related projects.
+overview, then highlights and the related projects.
 Content comes from venues.ALL_PROJECTS; links are checked so none is dropped.
 """
 from pathlib import Path

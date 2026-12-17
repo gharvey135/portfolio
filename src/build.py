@@ -220,7 +220,7 @@ AI_SEC = f'''
   <div class="sec-head" data-rv>
     <div class="sec-tag">AI deployment builds<span>{len(AI_BUILDS)}</span></div>
     <h2>Agents, evals and the controls around them</h2>
-    <p class="sec-note">Open-source builds that show how I take AI from a demo to production: connecting it to real systems, measuring whether it is good enough, and controlling what it is allowed to do. Every repo has tests and CI, a written list of its limits, and runs from a clean clone.</p>
+    <p class="sec-note">Open-source builds that show how I take AI from a demo to production: connecting it to real systems, measuring whether it is good enough, and controlling what it is allowed to do. Every repo has tests and CI, and runs from a clean clone.</p>
     <p class="ai-gloss"><b>MCP</b> is the standard way to give an AI assistant tools it can call. An <b>eval</b> is a fixed set of test cases with known answers, used to score a model before and after a change.</p>
   </div>
   {_groups}
@@ -321,7 +321,7 @@ page = f'''<!doctype html>
   <div class="eyebrow"><span class="wave" role="img" aria-label="waving hand">&#128075;</span>Hi y&#8217;all, I am</div>
   <h1 class="name">Georgia</h1>
   <p class="lede">I sit between the people with the problem and the systems that could solve it, and <em>I build the part in the middle</em>.</p>
-  <p class="sub">Eight years of connecting systems, building the pieces that make them work together, and connecting the dots on client solutions that are forward looking, not just short term. Every build below opens up to show the architecture, the decisions, and usually a prototype you can run right here.</p>
+  <p class="sub">Eight years of connecting systems, building the pieces that make them work together, and connecting the dots on client solutions that are forward looking, not just short term. Most builds start with a working prototype you can try, and the sections beneath it show what it does and how it works.</p>
   <div class="links">
     <a class="lk primary" href="mailto:gharvey135@gmail.com">{MAIL}gharvey135@gmail.com</a>
     <a class="lk" href="https://github.com/gharvey135" target="_blank" rel="noopener">{ICON["code"]}GitHub</a>

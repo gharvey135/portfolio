@@ -33,7 +33,7 @@ REPOS = [
  ("solutions-playbooks","The documents I actually use across an engagement: discovery question bank with red-flag answers, scoping worksheet, ADRs, runbooks, UAT plans, handoff checklist, escalation playbook.","Markdown","11 docs"),
 ]
 
-# AI deployment builds: each one is a full repo with tests, CI, a decision record and its limits written down.
+# AI deployment builds: each one is a full repo with tests, CI, and a decision record.
 # AI builds, grouped the way the section title reads. Each says what it is and how it works,
 # in words a hiring manager can follow without opening the repo.
 AI_GROUPS = [

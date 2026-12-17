@@ -5,7 +5,7 @@ from diagrams_v2 import DGM, SHOTS
 
 entries = json.load(open('content.json'))
 plain   = json.load(open('plain.json'))
-css     = ''.join(open(f).read() for f in ('style.css','alias.css','proto.css'))
+css     = ''.join(open(f).read() for f in ('style.css','alias.css','proto.css','feature.css'))
 js      = open('portfolio.js').read() + '\n' + open('ux.js').read()
 
 def dec(s): return html.unescape(s or '').replace('&middot;', ',')
@@ -89,6 +89,82 @@ def from_venue(v):
                 pain=v['pain'], solve=v['solve'], where=v['where'],
                 steps=v['steps'], why=v['why'], proto=v['proto'], links=v['links'])
 
+ARROW = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>'
+
+def feature(v):
+    """A standalone showcase for a project with live tools: a scannable header,
+    one card per tool, and the full write-up revealed on demand."""
+    links = v['links']
+    used = {i for t in v['tools'] for i in t['links']} | set(v.get('project_links', []))
+    assert used == set(range(len(links))), f"every link of {v['slug']} must be shown"
+    chips  = '<span class="mchip live">personal project</span>' if v['live'] else ''
+    chips += f'<span class="mchip">{dec(v["prov"])}</span>' if v['prov'] else ''
+    chips += f'<span class="mchip impact">{dec(v["impact"])}</span>' if v['impact'] else ''
+    tagshtml = ''.join(f'<span class="tag">{dec(t)}</span>' for t in v['tags'])
+    tools = ''
+    for n, t in enumerate(v['tools'], 1):
+        k, url, label = links[t['links'][0]]
+        rest = links_row([links[i] for i in t['links']])
+        badge = f'<span class="lt-badge">{t["badge"]}</span>' if t.get('badge') else ''
+        tools += f'''
+    <article class="lt" style="--glow:{t['glow']}" data-rv>
+      <a class="lt-shot" href="{url}" target="_blank" rel="noopener" aria-label="{label}">
+        <span class="lt-bar"><i></i><i></i><i></i><span class="lt-url">{t['host']}</span></span>
+        <span class="lt-img"><img src="{t['shot']}" alt="{t['name']} at The Lobby Social Bar" loading="lazy" width="540" height="405"></span>
+        {badge}
+      </a>
+      <div class="lt-body">
+        <div class="lt-h"><span class="lt-n">0{n}</span><h4 class="lt-name">{t['name']}</h4>
+          <a class="lt-go" href="{url}" target="_blank" rel="noopener" aria-label="{label}">{ARROW}</a></div>
+        <p class="lt-sub">{t['sub']}</p>
+        {rest}
+      </div>
+    </article>'''
+    spec = DGM.get(v['slug'])
+    vis = f'<div class="card-vis">{flow(spec)}</div>' if spec else ''
+    shot = ''
+    if v['slug'] in SHOTS:
+        src, alt, *dims = SHOTS[v['slug']]
+        w, h = dims[0] if dims else (1400, 760)
+        tall = ' style="max-width:320px"' if h > w else ''
+        shot = (f'<figure class="shot"{tall}><img src="{src}" alt="{alt}" loading="lazy" width="{w}" height="{h}">'
+                f'<figcaption>{alt}</figcaption></figure>')
+    stepshtml = ''.join(f'<li>{s}</li>' for s in v['steps'])
+    did = f'd-{v["slug"]}'
+    return f'''
+<article class="lb" id="b-{v['slug']}">
+  <div class="lb-head" data-rv>
+    <div class="card-meta"><span class="slug">{v['slug']}</span>{chips}</div>
+    <h3 class="lb-title">{v['human_title']}</h3>
+    <p class="card-body">{v['tech_body']}</p>
+    <div class="tags">{tagshtml}</div>
+  </div>
+  <div class="lb-tools">{tools}
+  </div>
+  <div class="lb-foot">
+    <button class="lb-more" type="button" aria-expanded="false" aria-controls="{did}"
+      onclick="var a=this.closest('.lb');a.classList.toggle('open');this.setAttribute('aria-expanded',a.classList.contains('open'))">
+      <span class="lb-more-t">Full project details</span><span class="lb-more-i" aria-hidden="true"></span></button>
+    {links_row([links[i] for i in v.get('project_links', [])])}
+  </div>
+  <div class="detail" id="{did}"><div class="detail-in">
+    {vis}
+    {shot}
+    <div class="frame">
+      <div class="fc pain"><div class="fc-l">The problem</div><p class="fc-t">{v['pain']}</p></div>
+      <div class="fc solve"><div class="fc-l">What changed</div><p class="fc-t">{v['solve']}</p></div>
+    </div>
+    <div class="build open">
+      <div class="build-h" onclick="this.parentNode.classList.toggle('open')"><span class="build-i">&#9656;</span><span class="build-t">How it was built</span>
+        <span class="build-w">{dec(v['where'])}</span></div>
+      <div class="build-b"><div class="build-in">
+        <ol class="steps">{stepshtml}</ol>
+        <p class="why">{v['why']}</p>
+      </div></div>
+    </div>
+  </div></div>
+</article>'''
+
 by_cat = {}
 for e in entries: by_cat.setdefault(e['cat'], []).append(e)
 
@@ -105,7 +181,7 @@ SECTIONS = [
  ("production", "Personal projects", "Systems I built and run",
   "Built for the two Austin venues I co-own. I host them, watch them and fix them, and they run there now. "
   "The code and the live demos are public.",
-  [from_venue(v) for v in VENUES]),
+  [from_venue(v) for v in VENUES if not v.get('feature')]),
  ("clients", "Client delivery", "Shipped to enterprise customers",
   "Scoped, built, and taken to production for enterprise customers. "
   "Mock data or changed names are used throughout for privacy where necessary.",
@@ -173,14 +249,17 @@ AI_SEC = f'''
   </div>
   <div class="repos">{''.join(_ai_card(*r) for r in AI_BUILDS)}</div>
 </div></section>'''
+FEATURES = ''.join(feature(v) for v in VENUES if v.get('feature'))
 for sid, eyebrow, title, note, cards in SECTIONS:
+    n_items = len(cards) + (FEATURES.count('class="lb"') if sid == "production" else 0)
+    lead = FEATURES if sid == "production" else ''
     secs += f'''
 <section class="sec" id="{sid}"><div class="wrap">
   <div class="sec-head" data-rv>
-    <div class="sec-tag">{eyebrow}<span>{len(cards)}</span></div>
+    <div class="sec-tag">{eyebrow}<span>{n_items}</span></div>
     <h2>{title}</h2>
     <p class="sec-note">{note}</p>
-  </div>
+  </div>{lead}
   <div class="grid">{''.join(cards)}</div>
 </div></section>'''
     if sid == "production": secs += AI_SEC

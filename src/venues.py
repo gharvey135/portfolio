@@ -53,6 +53,19 @@ VENUES = [
          ("demo","https://georgia-sa-portfolio.vercel.app/samples/lobby-table-spend","See one night of table spend"),
          ("doc","https://github.com/gharvey135/venue-integration#running-in-production-at-the-lobby","Read the write-up")],
   proto="",
+  # Shown as its own showcase: one card per live tool. Each tool lists the indexes
+  # of its links above; the write-up (index 5) stays with the project as a whole.
+  feature=True,
+  tools=[
+   dict(name="Booking page", sub="checks before and after booking", glow="214,58,84",
+        shot="/assets/shots/lobby-tool-booking.jpg", host="lobby-booking…/book", links=[0, 2]),
+   dict(name="Waitlist", sub="staff list, never deleted", glow="240,180,41",
+        shot="/assets/shots/lobby-tool-waitlist.jpg", host="lobby-booking…/waitlist", links=[1, 2]),
+   dict(name="Live spend page", sub="refreshes every minute", glow="74,222,128",
+        shot="/assets/shots/lobby-tool-spend.jpg", host="sample · Sat Oct 31", badge="Sample night",
+        links=[4, 3]),
+  ],
+  project_links=[5],
  ),
  dict(
   slug="venue-table-spend-demo",

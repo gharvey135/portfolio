@@ -590,7 +590,7 @@ document.querySelectorAll('.navbar a').forEach(a=>{
   /* ---- pointer spotlight on cards --------------------------------------- */
   if (!RM && window.matchMedia && window.matchMedia('(hover: hover)').matches) {
     document.addEventListener('pointermove', function (e) {
-      var c = e.target.closest && e.target.closest('.card');
+      var c = e.target.closest && e.target.closest('.card, .lt');
       if (!c) return;
       var r = c.getBoundingClientRect();
       c.style.setProperty('--px', (e.clientX - r.left) + 'px');
@@ -602,7 +602,12 @@ document.querySelectorAll('.navbar a').forEach(a=>{
     var id = location.hash.slice(1);
     if (!id || id.indexOf('b-') !== 0) return;
     var el = document.getElementById(id);
-    if (el) { el.classList.add('open'); el.scrollIntoView({ block: 'start' }); }
+    if (el) {
+      el.classList.add('open');
+      var mb = el.querySelector('.lb-more');
+      if (mb) mb.setAttribute('aria-expanded', 'true');
+      el.scrollIntoView({ block: 'start' });
+    }
   }
   window.addEventListener('hashchange', openFromHash);
   openFromHash();

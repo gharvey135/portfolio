@@ -1,5 +1,5 @@
 import json, re, html
-from venues import VENUES, REPOS
+from venues import VENUES, REPOS, AI_BUILDS
 from flow import flow
 from diagrams_v2 import DGM, SHOTS
 
@@ -158,6 +158,19 @@ secs = f'''
   </div>
   <div class="repos">{''.join(_runit(*r) for r in RUNIT)}</div>
 </div></section>'''
+def _ai_card(n, d, lang, t):
+    return (f'<a class="repo" data-rv href="https://github.com/gharvey135/{n}" target="_blank" rel="noopener">'
+            f'<div class="repo-n">{ICON["code"]}{n}</div><p class="repo-d">{d}</p>'
+            f'<div class="repo-m"><span>{lang}</span><span><b>{t}</b></span></div></a>')
+AI_SEC = f'''
+<section class="sec" id="ai"><div class="wrap">
+  <div class="sec-head" data-rv>
+    <div class="sec-tag">AI deployment builds<span>{len(AI_BUILDS)}</span></div>
+    <h2>Agents, evals and the controls around them</h2>
+    <p class="sec-note">The pieces that get an AI system past security review and into production: MCP servers, evals with real model runs, gateways, access control, and escalation. Each one ships with tests and CI, writes down its limits, and runs from a clean clone.</p>
+  </div>
+  <div class="repos">{''.join(_ai_card(*r) for r in AI_BUILDS)}</div>
+</div></section>'''
 for sid, eyebrow, title, note, cards in SECTIONS:
     secs += f'''
 <section class="sec" id="{sid}"><div class="wrap">
@@ -168,6 +181,7 @@ for sid, eyebrow, title, note, cards in SECTIONS:
   </div>
   <div class="grid">{''.join(cards)}</div>
 </div></section>'''
+    if sid == "production": secs += AI_SEC
 
 repos = ''.join(
   f'''<a class="repo" data-rv href="https://github.com/gharvey135/{n}" target="_blank" rel="noopener">
@@ -184,7 +198,7 @@ secs += f'''
   <div class="repos">{repos}</div>
 </div></section>'''
 
-NAV = [("runit","how I run it"),("production","systems I run"),("clients","client delivery"),
+NAV = [("runit","how I run it"),("production","systems I run"),("ai","AI builds"),("clients","client delivery"),
        ("solutions","internal tools"),("operations","back office"),("personal","side builds"),
        ("studies","design studies"),("code","open source")]
 nav = ''.join(f'<a href="#{i}">{l}</a>' for i, l in NAV)

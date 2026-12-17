@@ -84,3 +84,19 @@ REPOS = [
  ("data-underwriting-example","Five-stage address intelligence pipeline for insurance underwriting. 466 of 500 deliberately corrupted addresses confirmed with zero manual review.","Python","53 tests"),
  ("solutions-playbooks","The documents I actually use across an engagement: discovery question bank with red-flag answers, scoping worksheet, ADRs, runbooks, UAT plans, handoff checklist, escalation playbook.","Markdown","11 docs"),
 ]
+
+# AI deployment builds: each one is a full repo with tests, CI, a decision record and its limits written down.
+AI_BUILDS = [
+ ("engagement-mcp","One engagement brief from GitHub, Notion and Postgres that keeps answering when a source is rate-limited or down, with role-based access. MCP server plus an agent skill.","Python","97 tests"),
+ ("agent-tool-gateway","Lets AI agents call business APIs safely: scoped tools, human approval for risky actions, PII redaction, idempotency and a tamper-evident audit log.","Python","102 tests"),
+ ("guest-inbox-routing-evals","Eval set for routing a venue group's guest inbox with Claude: 50 cases, a written rubric, 3 runs per prompt. Urgent recall went from 87% to 100%, and a regression was caught and fixed.","Python","68 tests"),
+ ("model-eval-dashboard","Which Claude model should run a production routing job? Haiku, Sonnet and Opus on the same eval, 3 runs each, scored on accuracy, latency, cost and safety. Real results for $1.29.","Python","61 tests"),
+ ("enterprise-sso-rbac","Enterprise SSO (OIDC and SAML) and role-based access for an internal app: IdP groups to roles, deny by default, hash-chained audit log, 70 adversarial tests.","Python","126 tests"),
+ ("sla-escalation-engine","Spots support tickets about to breach SLA and escalates exactly once: business-hours clocks, pause and resume, a 75/90/100% ladder, safe across multiple workers.","Python","116 tests"),
+ ("llm-gateway","Internal LLM gateway with virtual keys, routing, fallback, caching and budget enforcement. 92% availability against 69% calling the model directly under injected outages.","Python","89 tests"),
+ ("ci-fix-agent","Coding agent that turns a failing CI run into a verified fix or a written diagnosis, and is blocked from editing tests, touching CI config or leaking secrets.","Python","101 tests"),
+ ("rag-grounded-citations","Handbook Q&A where every sentence cites the exact source span or is dropped. Refuses when unsupported, skips superseded policies, blocks prompt injection in documents.","Python","48 tests"),
+ ("exec-assistant-mcp","Turns an exec's Gmail, Calendar and Slack into a morning brief, cross-timezone scheduling and inbox triage. Writes are drafts only.","Python","64 tests"),
+ ("venue-ops-mcp","Lets Claude answer nightclub operations questions (missed minimums, no-shows, deposits) from reconciled reservation and POS data, read-only.","TypeScript","79 tests"),
+ ("api-gateway-middleware","Stops one noisy tenant from slowing a shared API, and finds who still calls v1 before it is switched off.","TypeScript","65 tests"),
+]

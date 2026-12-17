@@ -2,6 +2,7 @@
 
 Source for [georgia-sa-portfolio.vercel.app](https://georgia-sa-portfolio.vercel.app), a technical build log:
 21 things I built, each with the problem, the decisions, and in most cases a prototype you can run in the page.
+A separate section links the 12 AI deployment builds (MCP servers, evals, gateways, SSO/RBAC, SLA escalation) to their repos.
 
 **Run it:** serve the folder (`python3 -m http.server`) and open it. No build step, no dependencies, no bundler.
 **What it proves:** every build carries its own architecture diagram, generated from a data spec rather
@@ -15,7 +16,7 @@ technical reader wants sits one line below.
 | `index.html` | The page. Markup only. |
 | `assets/` | `style.css` (design tokens and layout), `app.js` (18 interactive prototypes plus the interaction layer), `shots/` (screenshots of the live demos). |
 | `api/translate.js` | Vercel serverless function. Six task-specific prompts behind one endpoint, so the "Run live with Claude" buttons call a real model. The key is an environment variable and never reaches the client. |
-| `src/` | The generator. `build.py` assembles `index.html` from the extracted content model plus the design system, so copy and layout stay separable. |
+| `src/` | The generator. `venues.py` holds the venue systems, the open-source list and the AI builds list. `build.py` assembles `index.html` from the extracted content model plus the design system, so copy and layout stay separable. |
 
 ## The live buttons
 

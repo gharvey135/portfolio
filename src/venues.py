@@ -45,8 +45,11 @@ VENUES = [
    'The spend page refreshes every minute during service, backs off Toast\'s rate limit, and labels an open tab\'s subtotal as excluding the card surcharge, the same money rule the nightly pipeline uses.',
    'API keys are Worker secrets that never reach the browser; the staff waitlist sits behind a passcode and the spend page behind a private link.',
   ],
-  why="Built for the venue I co-own. The code stays private because it holds the venue's configuration and gates the staff pages, so the write-up and screenshot are here and I am glad to walk through the code.",
-  links=[("doc","https://github.com/gharvey135/venue-integration#running-in-production-at-the-lobby","Read the write-up")],
+  why="Built for the venue I co-own, and live there now. The booking and waitlist pages are the real ones, so browse but please do not confirm a booking; <code>npm run dev:mock</code> in the repo clicks all the way through against a pretend TableList. The spend page is not linked because it shows live sales and staff names.",
+  links=[("demo","https://lobby-booking.plain-wood-cd17.workers.dev/book","See the live booking page"),
+         ("code","https://github.com/gharvey135/lobby-booking","Booking code"),
+         ("code","https://github.com/gharvey135/lobby-closeout-notifier","Spend page code"),
+         ("doc","https://github.com/gharvey135/venue-integration#running-in-production-at-the-lobby","Read the write-up")],
   proto="",
  ),
  dict(

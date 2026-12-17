@@ -35,8 +35,10 @@ def card(*, slug, human_title, tech_body, prov, impact, live, tags,
     vis = f'<div class="card-vis">{flow(spec)}</div>' if spec else ''
     shot = ''
     if slug in SHOTS:
-        src, alt = SHOTS[slug]
-        shot = (f'<figure class="shot"><img src="{src}" alt="{alt}" loading="lazy" width="1400" height="760">'
+        src, alt, *dims = SHOTS[slug]
+        w, h = dims[0] if dims else (1400, 760)
+        tall = ' style="max-width:320px"' if h > w else ''
+        shot = (f'<figure class="shot"{tall}><img src="{src}" alt="{alt}" loading="lazy" width="{w}" height="{h}">'
                 f'<figcaption>{alt}</figcaption></figure>')
     return f'''
 <article class="card" id="b-{slug}" data-rv>

@@ -34,6 +34,26 @@ DGM = {
     "caption": "Runs nightly, one business date at a time",
 },
 
+"lobby-service-tools": {
+    "zones": ["Who uses it", "What I built", "Where it lands"],
+    "cols": [
+        [
+            {"label": "Guests", "sub": "book or join the waitlist", "icon": "phone"},
+            {"label": "Managers on the floor", "sub": "check spend mid-service", "icon": "person"},
+        ],
+        [
+            {"label": "Booking page", "sub": "checks before and after booking", "icon": "calendar"},
+            {"label": "Waitlist", "sub": "staff list, never deleted", "icon": "clock"},
+            {"label": "Live spend page", "sub": "refreshes every minute", "icon": "money"},
+        ],
+        [
+            {"label": "Reservation in TableList", "sub": "nothing re-typed", "icon": "check"},
+            {"label": "Spend per table", "sub": "from Toast, as it happens", "icon": "chart"},
+        ],
+    ],
+    "caption": "Used during service at The Lobby Social Bar",
+},
+
 "venue-table-spend-demo": {
     "zones": ["Inside the POS", "What I built", "What managers see"],
     "cols": [
@@ -400,6 +420,7 @@ DGM = {
 }
 
 SHOTS = {
+ "lobby-service-tools": ("/assets/shots/lobby-booking.jpg", "The guest booking page, step 1, running locally in test mode", (560, 1214)),
  "venue-table-spend-demo": ("/assets/shots/venue-table-spend.jpg", "The generated report for one recorded Friday night"),
  "hr-compliance-automation": ("/assets/shots/hr-compliance.jpg", "The weekly compliance snapshot, rendered from synthetic data"),
 }

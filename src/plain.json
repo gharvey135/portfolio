@@ -48,7 +48,7 @@
     "audience_note": "Built for an enterprise customer"
   },
   "analytics-warehouse-pipeline": {
-    "human_title": "Answer does heavy usage predict renewal",
+    "human_title": "Find out whether heavy usage predicts renewal",
     "plain_body": "Usage, billing, and renewal records lived in three separate systems. I pulled them into one place so product and customer teams could answer questions like this themselves, in one step.",
     "plain_pain": "Every time leadership asked whether usage predicted renewal, someone burned an afternoon in a spreadsheet.",
     "plain_solve": "Teams answer that question, and any question like it, without waiting on a data engineer.",
@@ -72,11 +72,11 @@
     "audience_note": "For 150+ enterprise accounts"
   },
   "legacy-data-migration-automation": {
-    "human_title": "Move years of messy records same day",
+    "human_title": "Migrate years of messy records in a day",
     "plain_body": "New customers arrived with years of old records in whatever format they had. I automated the cleanup and the move, so it takes a day instead of weeks and bad records get flagged before they land.",
     "plain_pain": "Hand-moving years of legacy data took weeks and still shipped errors the customer found after launch.",
     "plain_solve": "Same-day migration, with every questionable record flagged for a human instead of quietly imported.",
-    "impact": "Weeks to same day",
+    "impact": "Weeks down to a day",
     "audience_note": "For enterprise onboarding"
   },
   "salesforce-productboard-two-way-sync": {

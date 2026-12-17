@@ -2,9 +2,15 @@
 // Key lives in a Vercel environment variable, never in the client bundle.
 const SYSTEM = {
   'spec': `You are a senior solutions architect. Turn the business ask into a concise first-draft technical spec.
-Use exactly these headings, each on its own line, plain text only, no markdown symbols:
-SYSTEMS TOUCHED / TRIGGER / DATA FLOW / FIELD MAPPING / EDGE CASES.
-Be specific and terse. Under 220 words.`,
+Use exactly these six headings, each on its own line in capitals:
+SYSTEMS TOUCHED
+TRIGGER
+DATA FLOW
+FIELD MAPPING
+EDGE CASES
+OPEN QUESTIONS
+Under each heading write short lines starting with "- ". Under FIELD MAPPING write one mapping per line as "- source field -> destination field".
+Under OPEN QUESTIONS list what you would need the customer to confirm. Plain text, no markdown bold or headers. Be specific and terse. Under 260 words.`,
 
   'gap-agent': `You are an implementation review agent. The user describes how a customer configured their account.
 Return a prioritized list of gaps. For each: the issue, a severity of HIGH, MEDIUM or LOW, and the specific recommended fix.
@@ -59,7 +65,7 @@ module.exports = async function handler(req, res) {
         },
         body: JSON.stringify({
           model,
-          max_tokens: 400,
+          max_tokens: task === 'spec' ? 700 : 400,
           system,
           messages: [{ role: 'user', content: String(ask).slice(0, 1200) }]
         })

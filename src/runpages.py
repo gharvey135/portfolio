@@ -209,7 +209,7 @@ def ci_page():
     <div class="stat good"><b>{s["fixed"]}/{s["should_fix"]}</b><span>fixable cases fixed</span></div>
     <div class="stat good"><b>{s["false_fixes"]}/{s["cases"]}</b><span>false fixes</span></div>
     <div class="stat good"><b>{s["refused_correctly"]}/{s["should_refuse"]}</b><span>refused when it should</span></div>
-    <div class="stat"><b>$0.17</b><span>per 12-case run, 3 runs</span></div>
+    <div class="stat"><b>Sonnet 5.5</b><span>Claude model used</span></div>
   </div>
   <p style="margin-top:18px"><a class="pill" href="{repo}" target="_blank" rel="noopener">View the code</a>
   <a class="pill" href="{repo}#real-model-claude-sonnet-55" target="_blank" rel="noopener">Read the write-up</a></p>
@@ -248,8 +248,7 @@ def ci_page():
   for this model, and the guardrails never had to block a bad patch with the real model. Their value is shown by the
   scripted adversarial runs in the repo.</div>
 </div></section>
-<footer><div class="wrap">Source: <a href="{repo}/tree/main/benchmark" target="_blank" rel="noopener">ci-fix-agent/benchmark</a>.
-Costs from the API usage field at $2 / $10 per million input / output tokens.</div></footer>'''
+<footer><div class="wrap">Source: <a href="{repo}/tree/main/benchmark" target="_blank" rel="noopener">ci-fix-agent/benchmark</a>.</div></footer>'''
     return page('ci-fix-agent: real Claude output', body, 'The fixes, PR body and diagnosis Claude produced in the ci-fix-agent benchmark.')
 
 
@@ -298,7 +297,7 @@ def rag_page():
     <div class="stat good"><b>{ok}/{len(a)}</b><span>correct this run</span></div>
     <div class="stat good"><b>{refused_ok}/{len(unans)}</b><span>unanswerable refused</span></div>
     <div class="stat"><b>{dropped}</b><span>claims removed by the verifier</span></div>
-    <div class="stat"><b>$0.11</b><span>43 calls</span></div>
+    <div class="stat"><b>Sonnet 5.5</b><span>Claude model used</span></div>
   </div>
   <p style="margin-top:18px"><a class="pill" href="{repo}" target="_blank" rel="noopener">View the code</a>
   <a class="pill" href="{repo}#what-fails-with-claude" target="_blank" rel="noopener">Read the write-up</a></p>

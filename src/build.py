@@ -1,5 +1,5 @@
 import json, re, html
-from venues import VENUES, REPOS, AI_BUILDS
+from venues import VENUES, REPOS, AI_BUILDS, AI_GROUPS, LOBBY_PROJECTS
 from flow import flow
 from diagrams_v2 import DGM, SHOTS
 
@@ -91,79 +91,26 @@ def from_venue(v):
 
 ARROW = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>'
 
-def feature(v):
-    """A standalone showcase for a project with live tools: a scannable header,
-    one card per tool, and the full write-up revealed on demand."""
-    links = v['links']
-    used = {i for t in v['tools'] for i in t['links']} | set(v.get('project_links', []))
-    assert used == set(range(len(links))), f"every link of {v['slug']} must be shown"
-    chips  = '<span class="mchip live">personal project</span>' if v['live'] else ''
-    chips += f'<span class="mchip">{dec(v["prov"])}</span>' if v['prov'] else ''
-    chips += f'<span class="mchip impact">{dec(v["impact"])}</span>' if v['impact'] else ''
-    tagshtml = ''.join(f'<span class="tag">{dec(t)}</span>' for t in v['tags'])
-    tools = ''
-    for n, t in enumerate(v['tools'], 1):
-        k, url, label = links[t['links'][0]]
-        rest = links_row([links[i] for i in t['links']])
-        badge = f'<span class="lt-badge">{t["badge"]}</span>' if t.get('badge') else ''
-        tools += f'''
-    <article class="lt" style="--glow:{t['glow']}" data-rv>
-      <a class="lt-shot" href="{url}" target="_blank" rel="noopener" aria-label="{label}">
-        <span class="lt-bar"><i></i><i></i><i></i><span class="lt-url">{t['host']}</span></span>
-        <span class="lt-img"><img src="{t['shot']}" alt="{t['name']} at The Lobby Social Bar" loading="lazy" width="540" height="405"></span>
-        {badge}
-      </a>
-      <div class="lt-body">
-        <div class="lt-h"><span class="lt-n">0{n}</span><h4 class="lt-name">{t['name']}</h4>
-          <a class="lt-go" href="{url}" target="_blank" rel="noopener" aria-label="{label}">{ARROW}</a></div>
-        <p class="lt-sub">{t['sub']}</p>
-        {rest}
-      </div>
-    </article>'''
-    spec = DGM.get(v['slug'])
-    vis = f'<div class="card-vis">{flow(spec)}</div>' if spec else ''
-    shot = ''
-    if v['slug'] in SHOTS:
-        src, alt, *dims = SHOTS[v['slug']]
-        w, h = dims[0] if dims else (1400, 760)
-        tall = ' style="max-width:320px"' if h > w else ''
-        shot = (f'<figure class="shot"{tall}><img src="{src}" alt="{alt}" loading="lazy" width="{w}" height="{h}">'
-                f'<figcaption>{alt}</figcaption></figure>')
-    stepshtml = ''.join(f'<li>{s}</li>' for s in v['steps'])
-    did = f'd-{v["slug"]}'
+def project_card(p):
+    """A full-width card for one live project; the whole card opens /work/<slug>."""
+    w, h = p['shot_wh']
+    badge = f'<span class="pj-badge">{p["badge"]}</span>' if p.get('badge') else ''
     return f'''
-<article class="lb" id="b-{v['slug']}">
-  <div class="lb-head" data-rv>
-    <div class="card-meta"><span class="slug">{v['slug']}</span>{chips}</div>
-    <h3 class="lb-title">{v['human_title']}</h3>
-    <p class="card-body">{v['tech_body']}</p>
-    <div class="tags">{tagshtml}</div>
-  </div>
-  <div class="lb-tools">{tools}
-  </div>
-  <div class="lb-foot">
-    <button class="lb-more" type="button" aria-expanded="false" aria-controls="{did}"
-      onclick="var a=this.closest('.lb');a.classList.toggle('open');this.setAttribute('aria-expanded',a.classList.contains('open'))">
-      <span class="lb-more-t">Full project details</span><span class="lb-more-i" aria-hidden="true"></span></button>
-    {links_row([links[i] for i in v.get('project_links', [])])}
-  </div>
-  <div class="detail" id="{did}"><div class="detail-in">
-    {vis}
-    {shot}
-    <div class="frame">
-      <div class="fc pain"><div class="fc-l">The problem</div><p class="fc-t">{v['pain']}</p></div>
-      <div class="fc solve"><div class="fc-l">What changed</div><p class="fc-t">{v['solve']}</p></div>
+<a class="pj" data-rv href="/work/{p['slug']}" style="--glow:{p['glow']}">
+  <div class="pj-h">
+    <div class="pj-t">
+      <div class="pj-k"><span class="dot"></span><b>Live</b><span>{p['context']} &middot; {p['built']}</span></div>
+      <h3 class="pj-name">{p['name']}</h3>
+      <p class="pj-line">{p['line']}</p>
     </div>
-    <div class="build open">
-      <div class="build-h" onclick="this.parentNode.classList.toggle('open')"><span class="build-i">&#9656;</span><span class="build-t">How it was built</span>
-        <span class="build-w">{dec(v['where'])}</span></div>
-      <div class="build-b"><div class="build-in">
-        <ol class="steps">{stepshtml}</ol>
-        <p class="why">{v['why']}</p>
-      </div></div>
-    </div>
-  </div></div>
-</article>'''
+    <span class="pj-go" aria-hidden="true">{ARROW}</span>
+  </div>
+  <span class="pj-win">
+    <span class="pj-bar"><i></i><i></i><i></i><span class="pj-url">{p['host']}</span></span>
+    <span class="pj-img"><img src="{p['shot']}" alt="{p['name']} at The Lobby Social Bar" loading="lazy" width="{w}" height="{h}"></span>
+  </span>
+  {badge}
+</a>'''
 
 by_cat = {}
 for e in entries: by_cat.setdefault(e['cat'], []).append(e)
@@ -178,10 +125,10 @@ CLIENT_ORDER = ['salesforce-productboard-two-way-sync', 'spark-ai-workflow-orche
 by_cat['clients'].sort(key=lambda e: CLIENT_ORDER.index(e['title']) if e['title'] in CLIENT_ORDER else 99)
 
 SECTIONS = [
- ("production", "Personal projects", "Systems I built and run",
-  "Built for the two Austin venues I co-own. I host them, watch them and fix them, and they run there now. "
-  "The code and the live demos are public.",
-  [from_venue(v) for v in VENUES if not v.get('feature')]),
+ ("production", "In production", "Systems I built and run",
+  "Built for the two Austin venues I co-own, and running there now. I host them, monitor them and fix them. "
+  "The code and the live pages are public.",
+  [from_venue(v) for v in VENUES]),
  ("clients", "Client delivery", "Shipped to enterprise customers",
   "Scoped, built, and taken to production for enterprise customers. "
   "Mock data or changed names are used throughout for privacy where necessary.",
@@ -195,69 +142,79 @@ SECTIONS = [
   "updates drafted, action items chased, renewals flagged before they lapse.",
   [from_entry(e) for e in by_cat.get('operations', [])]),
  ("personal", "Side builds", "Problems I had, solved end to end",
-  "Built for myself rather than tolerated.",
+  "Small tools for problems of my own, built properly rather than put up with.",
   [from_entry(e) for e in by_cat.get('personal', [])]),
  ("studies", "Design studies", "Concepts, not shipped",
   "Working prototypes of patterns I would bring to a team. Not deployed for a customer.",
   [from_entry(e) for e in studies]),
 ]
 
+# What I bring to any customer deployment, whatever the stack. Knowledge areas, not project write-ups.
 RUNIT = [
- ("Designed for the security review",
-  "I answer the customer's security questionnaire and architecture review directly, and design to it from the first call: SSO, role-based access, where data lives, and which vendors touch it.",
-  "Security review"),
- ("Least privilege, secrets kept server side",
-  "Every service and AI agent gets only the access its job needs, read-only unless it must write. API keys live in server-side secrets, never in code, logs or the browser.",
-  "Access control"),
- ("Only the data the job needs",
-  "I store flags instead of identifiers, redact personal data before it reaches logs or a model, and decide up front what is kept and for how long.",
-  "Data minimization"),
- ("A person approves what matters",
-  "Automation drafts and queues; people approve anything that sends, pays, deletes or changes a record of truth. Uncertain cases go to a review queue with the reason attached.",
-  "Human in the loop"),
- ("Fails safe, recovers on its own",
-  "Built against sandboxes and mocks, with production writes switched on deliberately. Timeouts, retries that cannot double-charge, and circuit breakers keep one failing vendor from taking down the rest.",
-  "Reliability"),
- ("Traceable, documented, owned",
-  "Audit logs record who changed what and why, and reconciliation proves the numbers are complete. Each system ships with a runbook, and I stay on it after go-live.",
-  "Compliance and operations"),
+ ("Identity and access",
+  "Sign-in through the customer's identity provider, so access follows the people and groups IT already manages, and leavers lose it the day they leave. Every person, service account and AI agent gets only the access its job needs.",
+  ["SSO: SAML 2.0, OIDC", "SCIM provisioning", "Role-based access", "Least privilege"]),
+ ("Secrets and data protection",
+  "Keys live in a secrets manager and are rotated, never in code, logs or the browser. Data is encrypted in transit and at rest. I collect only the fields the job needs, mask personal data outside production, and agree retention and deletion up front.",
+  ["Secrets management", "Encryption", "PII minimization", "Retention and deletion"]),
+ ("Designed for their compliance review",
+  "I design to the frameworks the customer answers to and answer their security questionnaire and architecture review directly: where data lives, which vendors touch it, how access is granted and removed.",
+  ["SOC 2 controls", "GDPR and CCPA", "HIPAA-aware handling", "Data residency", "Vendor review"]),
+ ("Controls for AI in production",
+  "Anything a model reads is treated as untrusted. Agents call scoped tools rather than holding raw API keys, personal data is redacted before it reaches a model, a person approves anything that sends, pays or deletes, and evals measure quality before and after every change.",
+  ["Prompt-injection defense", "Scoped tool access", "Human approval", "Evals and monitoring"]),
+ ("Reliability",
+  "Built against sandboxes first, with production writes switched on deliberately. Writes are idempotent so a retry cannot double-charge, calls time out and back off, and a circuit breaker stops one failing vendor from taking down the rest. Alerts fire on what the business would notice.",
+  ["Idempotency", "Retries and backoff", "Circuit breakers", "Monitoring and alerting"]),
+ ("Audit, change control and handoff",
+  "Audit logs record who did what and cannot be quietly edited. Changes go through review and CI, reconciliation proves the numbers are complete, and every system ships with a runbook and an incident plan so the customer's team can own it.",
+  ["Audit logging", "Change management", "Incident response", "Runbooks and handoff"]),
 ]
-def _runit(t, d, m):
+def _runit(t, d, chips):
+    c = ''.join(f'<span>{x}</span>' for x in chips)
     return (f'<div class="repo runit" data-rv><div class="repo-n">{t}</div>'
-            f'<p class="repo-d">{d}</p><div class="repo-m"><span>{m}</span></div></div>')
+            f'<p class="repo-d">{d}</p><div class="runit-c">{c}</div></div>')
 
-secs = f'''
+RUNIT_SEC = f'''
 <section class="sec" id="runit"><div class="wrap">
   <div class="sec-head" data-rv>
-    <div class="sec-tag">How I run it<span>{len(RUNIT)}</span></div>
-    <h2>Security, hosting and keeping it live</h2>
-    <p class="sec-note">How I build for enterprise customers: ready for their security and compliance review before it starts, hosted and monitored, and still owned after go-live.</p>
+    <div class="sec-tag">Security and compliance<span>{len(RUNIT)}</span></div>
+    <h2>Built to pass security review</h2>
+    <p class="sec-note">What I bring to every customer deployment, whatever the stack: the controls their security, legal and IT teams will ask about, designed in from the first call rather than added before launch.</p>
   </div>
   <div class="repos">{''.join(_runit(*r) for r in RUNIT)}</div>
 </div></section>'''
-def _ai_card(n, d, lang, t, run=None, run_label=None):
-    if not run:
-        return (f'<a class="repo" data-rv href="https://github.com/gharvey135/{n}" target="_blank" rel="noopener">'
-                f'<div class="repo-n">{ICON["code"]}{n}</div><p class="repo-d">{d}</p>'
-                f'<div class="repo-m"><span>{lang}</span><span><b>{t}</b></span></div></a>')
-    # Two destinations: the whole card opens the repo, and a button opens the real model output.
-    return (f'<div class="repo repo-x" data-rv>'
-            f'<a class="repo-cover" href="https://github.com/gharvey135/{n}" target="_blank" rel="noopener" aria-label="{n} on GitHub"></a>'
-            f'<div class="repo-n">{ICON["code"]}{n}</div><p class="repo-d">{d}</p>'
-            f'<div class="repo-m"><span>{lang}</span><span><b>{t}</b></span></div>'
-            f'<a class="repo-run" href="{run}">{run_label} <span aria-hidden="true">→</span></a></div>')
+secs = ''
+def _ai_card(b):
+    run = (f'<a class="repo-run" href="{b["run"]}">{b["run_label"]} <span aria-hidden="true">→</span></a>'
+           if b.get('run') else '')
+    return (f'<div class="repo ai" data-rv>'
+            f'<a class="repo-cover" href="https://github.com/gharvey135/{b["n"]}" target="_blank" rel="noopener" aria-label="{b["n"]} on GitHub"></a>'
+            f'<div class="ai-kind">{b["kind"]}</div>'
+            f'<div class="repo-n">{ICON["code"]}{b["n"]}</div>'
+            f'<p class="ai-what">{b["what"]}</p>'
+            f'<p class="ai-how"><b>How it works.</b> {b["how"]}</p>'
+            f'<div class="repo-m"><span>{b["lang"]}</span><span><b>{b["proof"]}</b></span></div>{run}</div>')
+
+_groups = ''.join(
+    f'<div class="ai-g" data-rv><h3 class="ai-gt">{t}</h3><p class="ai-gs">{sub}</p></div>'
+    f'<div class="repos ai-repos">{"".join(_ai_card(b) for b in bs)}</div>'
+    for t, sub, bs in AI_GROUPS)
 AI_SEC = f'''
 <section class="sec" id="ai"><div class="wrap">
   <div class="sec-head" data-rv>
     <div class="sec-tag">AI deployment builds<span>{len(AI_BUILDS)}</span></div>
     <h2>Agents, evals and the controls around them</h2>
-    <p class="sec-note">The pieces that get an AI system past security review and into production: MCP servers, evals with real model runs, gateways, access control, and escalation. Each one ships with tests and CI, writes down its limits, and runs from a clean clone.</p>
+    <p class="sec-note">Open-source builds that show how I take AI from a demo to production: connecting it to real systems, measuring whether it is good enough, and controlling what it is allowed to do. Every repo has tests and CI, a written list of its limits, and runs from a clean clone.</p>
+    <p class="ai-gloss"><b>MCP</b> is the standard way to give an AI assistant tools it can call. An <b>eval</b> is a fixed set of test cases with known answers, used to score a model before and after a change.</p>
   </div>
-  <div class="repos">{''.join(_ai_card(*r) for r in AI_BUILDS)}</div>
+  {_groups}
 </div></section>'''
-FEATURES = ''.join(feature(v) for v in VENUES if v.get('feature'))
+FEATURES = ('<p class="sub-h">Live at The Lobby Social Bar. Open one for the full story.</p>'
+            '<div class="pjs">' + ''.join(project_card(p) for p in LOBBY_PROJECTS) + '</div>'
+            '<p class="sub-h">Reporting and compliance behind both venues</p>')
 for sid, eyebrow, title, note, cards in SECTIONS:
-    n_items = len(cards) + (FEATURES.count('class="lb"') if sid == "production" else 0)
+    n_items = len(cards) + (len(LOBBY_PROJECTS) if sid == "production" else 0)
     lead = FEATURES if sid == "production" else ''
     secs += f'''
 <section class="sec" id="{sid}"><div class="wrap">
@@ -268,7 +225,7 @@ for sid, eyebrow, title, note, cards in SECTIONS:
   </div>{lead}
   <div class="grid">{''.join(cards)}</div>
 </div></section>'''
-    if sid == "production": secs += AI_SEC
+    if sid == "production": secs += AI_SEC + RUNIT_SEC
 
 repos = ''.join(
   f'''<a class="repo" data-rv href="https://github.com/gharvey135/{n}" target="_blank" rel="noopener">
@@ -285,24 +242,27 @@ secs += f'''
   <div class="repos">{repos}</div>
 </div></section>'''
 
-NAV = [("runit","how I run it"),("production","systems I run"),("ai","AI builds"),("clients","client delivery"),
+NAV = [("production","systems I run"),("ai","AI builds"),("runit","security"),("clients","client delivery"),
        ("solutions","internal tools"),("operations","back office"),("personal","side builds"),
        ("studies","design studies"),("code","open source")]
 nav = ''.join(f'<a href="#{i}">{l}</a>' for i, l in NAV)
 
 HERO_MAP = flow({
-  "zones": ["Systems you already run", "What I do", "What you are left with"],
+  "zones": ["The systems a business runs on", "What I do", "What the customer gets"],
   "cols": [
-    [{"label": "CRM and support", "sub": "Salesforce, HubSpot, Zendesk", "icon": "cloud"},
-     {"label": "Payments and POS", "sub": "Toast, Melio, billing", "icon": "receipt"},
-     {"label": "Files and spreadsheets", "sub": "Dropbox, Google Workspace", "icon": "folder"}],
-    [{"label": "Design and build the join", "sub": "discovery through go-live", "icon": "gear"},
-     {"label": "Add AI where it pays", "sub": "with a person in the loop", "icon": "robot"}],
-    [{"label": "One set of numbers", "sub": "that everyone agrees on", "icon": "database"},
-     {"label": "Reports people read", "sub": "answers, not raw exports", "icon": "chart"},
-     {"label": "Systems that stay up", "sub": "hosted, monitored, fixed by me", "icon": "person"}],
+    [{"label": "CRM, support and product", "sub": "Salesforce, HubSpot, Zendesk, Jira", "icon": "cloud"},
+     {"label": "ERP, billing and payments", "sub": "NetSuite, Stripe, POS, invoicing", "icon": "receipt"},
+     {"label": "Data and identity", "sub": "warehouses, Postgres, Okta and SSO", "icon": "database"},
+     {"label": "APIs, files and AI models", "sub": "REST, webhooks, Google Workspace, Claude", "icon": "code"}],
+    [{"label": "Discovery and architecture", "sub": "the real problem, the right design", "icon": "search"},
+     {"label": "Build and integrate", "sub": "secure, tested, documented", "icon": "gear"},
+     {"label": "Deploy AI with controls", "sub": "evals, guardrails, a person in the loop", "icon": "robot"}],
+    [{"label": "Systems that work together", "sub": "one set of numbers everyone trusts", "icon": "check"},
+     {"label": "Answers, not exports", "sub": "reports and tools people actually use", "icon": "chart"},
+     {"label": "Ready for security review", "sub": "access, audit and data handling built in", "icon": "alert"},
+     {"label": "A team that can own it", "sub": "runbooks, monitoring, handoff", "icon": "person"}],
   ],
-  "caption": "The shape of most of my work",
+  "caption": "The shape of most of my work, whatever the stack",
 })
 
 STAGES = ["Discovery", "Build", "Launch", "Run", "Improve"]
@@ -344,8 +304,8 @@ page = f'''<!doctype html>
   <div class="avi"><img src="/assets/avatar.jpg" alt="Georgia Harvey" width="240" height="240" fetchpriority="high"></div>
   <div class="eyebrow"><span class="wave" role="img" aria-label="waving hand">&#128075;</span>Hi y&#8217;all, I am</div>
   <h1 class="name">Georgia</h1>
-  <p class="lede">I sit between the people with the problem and the systems that could solve it, and I <em>make sure to connect the two as the part in the middle</em>.</p>
-  <p class="sub">Eight years of connecting systems, building the pieces that make them work together, and connecting the dots on client solutions that are forward looking, not just short term. Open any build to see its architecture and the decisions behind it. Most client and internal builds include a working prototype you can try here; the systems I run link to their live pages and code.</p>
+  <p class="lede">I sit between the people with the problem and the systems that could solve it, and <em>I build the part in the middle</em>.</p>
+  <p class="sub">Eight years across solutions architecture, sales engineering and forward deployed delivery: scoping the problem with the customer, connecting their systems, and building what makes them work together, designed for where the business is going, not just this quarter. Open any build to see its architecture and the decisions behind it. Most client and internal builds include a working prototype you can try here; the systems I run link to their live pages and code.</p>
   <div class="links">
     <a class="lk primary" href="mailto:gharvey135@gmail.com">{MAIL}gharvey135@gmail.com</a>
     <a class="lk" href="https://github.com/gharvey135" target="_blank" rel="noopener">{ICON["code"]}GitHub</a>
@@ -400,4 +360,5 @@ open('../assets/app.js','w').write(_scr[0])
 if os.path.exists('../assets/toggle.js'): os.remove('../assets/toggle.js')
 open('../index.html','w').write(page)
 import runpages; runpages.build()
+import workpages; workpages.build()
 print('index.html', len(page), '| style.css', len(_css), '| app.js', len(_scr[0]))

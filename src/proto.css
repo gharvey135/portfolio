@@ -67,3 +67,75 @@
 .consol-list{display:flex; flex-direction:column; gap:6px; margin-bottom:12px;}
 .consol-out{font-family:var(--mono); font-size:13px; padding:12px; border:1px solid var(--border); border-radius:6px; color:var(--text); text-align:center;}
 .consol-out .save{color:var(--mint); font-size:22px; font-weight:700;}
+/* ---- spec translator: request on the left, rendered spec on the right ---- */
+.sx-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:start}
+.sx-in{display:flex;flex-direction:column}
+.sx-l{font:500 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--tx-3);margin-bottom:8px}
+.sx-l2{margin-top:16px}
+#req-in{width:100%;resize:vertical;min-height:96px;padding:12px 13px;border-radius:10px;border:1px solid var(--line-2);
+  background:var(--bg);color:var(--tx);font:14px/1.55 var(--sans);transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
+#req-in:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim)}
+.sx-ex{display:flex;flex-direction:column;gap:6px}
+.sx-chip{text-align:left;cursor:pointer;padding:9px 12px;border-radius:9px;border:1px solid var(--line);background:transparent;
+  color:var(--tx-2);font:13.5px var(--sans);transition:all .18s var(--ease)}
+.sx-chip:hover{border-color:var(--line-2);color:var(--tx);background:rgba(255,255,255,.03)}
+.sx-chip.on{border-color:var(--accent);color:var(--tx);background:var(--accent-dim)}
+.sx-go{margin-top:16px;display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;
+  padding:12px 16px;border-radius:10px;border:0;background:var(--accent);color:#14110a;font:600 14px var(--sans);
+  transition:filter .2s var(--ease),transform .2s var(--ease),opacity .2s}
+.sx-go:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}
+.sx-go:disabled{opacity:.45;cursor:not-allowed}
+.sx-spark{font-size:15px}
+.sx-note{margin:10px 0 0;font-size:12.5px;color:var(--tx-3);line-height:1.5}
+.sx-doc{min-height:340px;border-radius:12px;border:1px solid var(--line-2);background:var(--bg);padding:16px 18px 18px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.sx-dh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.sx-dt{font:600 13px var(--mono);color:var(--tx)}
+.sx-src{font:500 10.5px var(--mono);letter-spacing:.04em;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.sx-src.ex{color:var(--tx-2);background:rgba(255,255,255,.06)}
+.sx-src.live{color:var(--live);background:var(--live-dim)}
+.sx-src.err{color:#F87171;background:rgba(248,113,113,.12)}
+.sx-ask{margin:12px 0 4px;font-size:13.5px;color:var(--tx-2);line-height:1.55}
+.sx-ask span{display:block;font:500 10.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--tx-3);margin-bottom:3px}
+.sx-s{margin-top:14px;animation:sxIn .45s var(--ease) both;animation-delay:var(--d)}
+.sx-s h5{margin:0 0 6px;font:600 11.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+.sx-ul,.sx-ol{margin:0;padding-left:18px;font-size:13.5px;line-height:1.55;color:var(--tx)}
+.sx-ul li,.sx-ol li{margin:2px 0}
+.sx-ul li::marker,.sx-ol li::marker{color:var(--tx-3)}
+.sx-map{width:100%;border-collapse:collapse;font-size:12.5px}
+.sx-map th{text-align:left;font:500 10.5px var(--mono);color:var(--tx-3);padding:0 8px 5px 0;text-transform:uppercase;letter-spacing:.05em}
+.sx-map td{padding:6px 8px 6px 0;border-top:1px solid var(--line);vertical-align:top;font-family:var(--mono);color:var(--tx);word-break:break-word}
+.sx-map td.sx-ar{color:var(--accent);width:18px}
+.sx-load{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+.sx-step{font:500 12px var(--mono);color:var(--live)}
+.sx-load i{display:block;height:11px;border-radius:6px;background:linear-gradient(90deg,var(--surface) 0%,var(--surface-2) 50%,var(--surface) 100%);
+  background-size:200% 100%;animation:sxShim 1.2s linear infinite}
+.sx-load i:nth-child(3){width:85%}.sx-load i:nth-child(4){width:70%}.sx-load i:nth-child(5){width:90%}
+.sx-empty{margin:16px 0 0;color:var(--tx-2);font-size:14px;line-height:1.6}
+@keyframes sxIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes sxShim{to{background-position:-200% 0}}
+@media(max-width:760px){.sx-grid{grid-template-columns:1fr}.sx-doc{min-height:0}
+  .sx-map thead{display:none}.sx-map,.sx-map tbody{display:block}
+  .sx-map tr{display:block;padding:7px 0;border-top:1px solid var(--line)}
+  .sx-map td{display:inline;border:0;padding:0;word-break:normal;overflow-wrap:anywhere}
+  .sx-map td.sx-ar{padding:0 6px}}
+@media(prefers-reduced-motion:reduce){.sx-s{animation:none}.sx-load i{animation:none}}
+
+/* ---- outputs the demos render: action items, triage tree, migration table, tool prices ---- */
+.action-item{display:flex;gap:12px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.5;color:var(--tx)}
+.action-item:first-child{border-top:0}
+.action-item .owner{flex:none;min-width:84px;text-align:center;font:500 11px var(--mono);color:var(--accent);
+  background:var(--accent-dim);padding:3px 8px;border-radius:999px}
+.action-item .owner.none{color:var(--tx-3);background:rgba(255,255,255,.05)}
+.tree-path{font:12px var(--mono);color:var(--tx-3);margin-bottom:10px;line-height:1.5}
+.tree-q{font-size:15px;font-weight:600;color:var(--tx);margin-bottom:10px}
+.tree-opts{display:flex;flex-wrap:wrap;gap:8px}
+.tree-answer{border:1px solid rgba(74,222,128,.3);background:var(--live-dim);border-radius:10px;padding:12px 14px;
+  font-size:14px;line-height:1.55;color:var(--tx)}
+.ta-label{font:600 11px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--live);margin-bottom:6px}
+.mig-table{width:100%;border-collapse:collapse;font:12.5px var(--mono);margin-top:12px}
+.mig-table th{text-align:left;font-weight:500;color:var(--tx-3);padding:6px 8px;border-bottom:1px solid var(--line-2)}
+.mig-table td{padding:7px 8px;border-bottom:1px solid var(--line);color:var(--tx)}
+.mig-flag-label{margin-top:10px;font:500 12px var(--mono);color:var(--accent)}
+.consol-item .price{margin-left:auto;font:12px var(--mono);color:var(--tx-2)}
+.consol-item{display:flex;align-items:center;gap:8px}

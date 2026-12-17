@@ -81,10 +81,10 @@ function runHaversine(){
   const box = document.getElementById('hv-result');
   if(dist <= radius){
     box.className = 'result-box pass';
-    box.textContent = `PASS - computed distance ${dist.toFixed(2)} km <= radius ${radius} km`;
+    box.textContent = `PASS: computed distance ${dist.toFixed(2)} km is inside the ${radius} km radius`;
   } else {
     box.className = 'result-box fail';
-    box.textContent = `FAIL - computed distance ${dist.toFixed(2)} km exceeds radius ${radius} km`;
+    box.textContent = `FAIL: computed distance ${dist.toFixed(2)} km is outside the ${radius} km radius`;
   }
 }
 
@@ -108,7 +108,7 @@ function runMigration(){
     html += `<tr class="${r.flag?'flag':''}"><td>${r.name}</td><td>${r.email}</td><td>${r.date}</td><td>${r.flag?'needs review':'clean'}</td></tr>`;
   });
   html += '</table>';
-  if(flagged) html += `<div class="mig-flag-label">${flagged} row(s) flagged for human review - malformed email or date</div>`;
+  if(flagged) html += `<div class="mig-flag-label">${flagged} row(s) flagged for human review: malformed email or date</div>`;
   document.getElementById('mig-output').innerHTML = html;
 }
 
@@ -139,7 +139,7 @@ function runSync(){
 
 const agentResponses = {
   "summarize my week": "This week: 3 new enterprise feature requests logged from Salesforce sync, the Nova integration moved to In Progress, and 2 client calls need follow-up (Acme, Halcyon). No blockers flagged.",
-  "draft a follow-up email": "Subject: Following up from today\n\nHi [Name] - great talking today. Recapping: we'll get the API sandbox credentials over by EOD Friday, and I'll loop in engineering on the webhook question you raised. Let me know if anything's missing.",
+  "draft a follow-up email": "Subject: Following up from today\n\nHi [Name], great talking today. Recapping: we'll get the API sandbox credentials over by EOD Friday, and I'll loop in engineering on the webhook question you raised. Let me know if anything's missing.",
   "what changed on project nova?": "Project Nova: priority moved from Medium to High after 4 new enterprise requests synced in from Salesforce this week. Engineering estimate now targets late Q3."
 };
 function askAgent(q){
@@ -166,7 +166,7 @@ function runTerminal(){
     "-> polling Istanbul consulate...  no slots",
     "-> polling Izmir consulate...  slot found: Jul 14, 09:40",
     "-> sending Telegram alert...",
-    "check: alert sent - 5711747330"
+    "check: alert delivered"
   ];
   let i = 0;
   const iv = setInterval(()=>{
@@ -194,8 +194,8 @@ function renderBoard(){
   document.getElementById('bd-churn-out').textContent = churn + '%';
   document.getElementById('bd-hc-out').textContent = hc;
   let note = `ARR at $${arr}k this period. `;
-  note += churn > 2.5 ? `Net churn at ${churn}% is above trend - worth a line of color for the board. ` : `Net churn holding steady at ${churn}%. `;
-  note += `Headcount at ${hc}, ` + (hc > 40 ? 'above plan - flag hiring pace.' : 'in line with plan.');
+  note += churn > 2.5 ? `Net churn at ${churn}% is above trend, worth a line of color for the board. ` : `Net churn holding steady at ${churn}%. `;
+  note += `Headcount at ${hc}, ` + (hc > 40 ? 'above plan: flag hiring pace.' : 'in line with plan.');
   document.getElementById('bd-narrative').textContent = note;
 }
 renderBoard();
@@ -210,8 +210,9 @@ function extractActions(){
     if(actionWords.test(s)){
       found++;
       const ownerMatch = s.match(/^([A-Z][a-z]+)\b/);
-      const owner = ownerMatch ? ownerMatch[1] : 'Unassigned';
-      html += `<div class="action-item"><span class="owner">${owner}</span><span>${s.trim()}</span></div>`;
+      const pronoun = /^(We|I|You|They|Someone|Everyone)$/;
+      const owner = ownerMatch && !pronoun.test(ownerMatch[1]) ? ownerMatch[1] : null;
+      html += `<div class="action-item"><span class="owner${owner ? '' : ' none'}">${owner || 'No owner'}</span><span>${s.trim()}</span></div>`;
     }
   });
   if(!found) html = '<div class="proto-status">No clear action items detected in this text.</div>';
@@ -222,7 +223,7 @@ const today = new Date('2026-07-02');
 const contracts = [
   {name:"AWS Enterprise Support", date:"2026-07-18"},
   {name:"Salesforce Sales Cloud", date:"2026-08-30"},
-  {name:"Office lease - Austin HQ", date:"2026-09-15"},
+  {name:"Office lease, Austin HQ", date:"2026-09-15"},
   {name:"LoopCV API contract", date:"2027-01-10"},
   {name:"Payroll/HRIS platform", date:"2026-07-09"}
 ];
@@ -248,14 +249,14 @@ function runDigest(){
     "<span class='k'>WEEKLY FEEDBACK DIGEST</span> · 1,240 items processed",
     "",
     "<span class='k'>Integrations (312 items, +18% w/w)</span>",
-    "<span class='v'>  Top theme: bulk export API - 47 requests</span>",
+    "<span class='v'>  Top theme: bulk export API, 47 requests</span>",
     "<span class='v'>  Sentiment: frustrated, blocking enterprise deals</span>",
     "",
     "<span class='k'>Reporting (204 items)</span>",
-    "<span class='v'>  Top theme: custom dashboard fields - 31 requests</span>",
+    "<span class='v'>  Top theme: custom dashboard fields, 31 requests</span>",
     "",
     "<span class='k'>Mobile (156 items, NEW spike)</span>",
-    "<span class='v'>  Top theme: offline mode - 22 requests</span>",
+    "<span class='v'>  Top theme: offline mode, 22 requests</span>",
     "",
     "<span class='k'>-> Routed to 3 product teams automatically</span>"
   ];
@@ -276,7 +277,7 @@ async function callLive(task, input, outId, btnId, noteId, fallbackFn){
   out.style.display = 'block';
 
   if(sessionStorage.getItem(key)){
-    if(note) note.textContent = 'Live call already used this session for this demo - showing the instant version.';
+    if(note) note.textContent = 'The live call for this demo is used for this visit, so this is the instant version.';
     if(fallbackFn) fallbackFn();
     return;
   }
@@ -285,7 +286,7 @@ async function callLive(task, input, outId, btnId, noteId, fallbackFn){
   const origLabel = btn.textContent;
   btn.disabled = true;
   btn.textContent = 'Calling Claude...';
-  out.textContent = 'Calling Claude live - one moment...';
+  out.textContent = 'Calling Claude live, one moment...';
 
   try {
     const res = await fetch('/api/translate', {
@@ -305,12 +306,8 @@ async function callLive(task, input, outId, btnId, noteId, fallbackFn){
     if(fallbackFn) fallbackFn();
     btn.disabled = false;
     btn.textContent = origLabel;
-    if(note) note.textContent = 'Live endpoint hit an error - showing the instant version instead.';
+    if(note) note.textContent = 'The live call did not go through, so this is the instant version.';
   }
-}
-
-function runLiveReq(){
-  callLive('spec', document.getElementById('req-in').value.trim(), 'req-out', 'live-btn', 'live-note', runReq);
 }
 
 function runGapAgentLive(){
@@ -345,60 +342,170 @@ function runHealthLive(){
   callLive('health-summary', input, 'health-out', 'health-live-btn', 'health-note', null);
 }
 
-/* SA2 - requirements translator */
-function runReq(){
-  const ask = document.getElementById('req-in').value.toLowerCase();
-  let spec;
-  if(ask.includes('gl') || ask.includes('coding')){
-    spec =
-`<span class="k">Systems:</span> <span class="v">HRIS -> ERP (GL module)</span>
-<span class="k">Trigger:</span> <span class="v">employee.created event</span>
-<span class="k">Data flow:</span> <span class="v">one-way, HRIS -> ERP</span>
-<span class="k">Field map:</span>
-  department -> gl_segment (lookup table)
-  employee_id -> vendor_ref
-  start_date -> effective_date
-<span class="k">Edge cases:</span>
-  - department with no GL mapping -> flag for review
-  - mid-period start -> proration rule
-  - contractor vs FTE -> different GL account`;
-  } else if(ask.includes('deprovision') || ask.includes('access') || ask.includes('team')){
-    spec =
-`<span class="k">Systems:</span> <span class="v">HRIS -> Identity (Okta) -> Apps</span>
-<span class="k">Trigger:</span> <span class="v">employee.department_changed</span>
-<span class="k">Data flow:</span> <span class="v">event-driven, real-time</span>
-<span class="k">Logic:</span>
-  diff old vs new group memberships
-  revoke apps not in new role bundle
-  grant apps in new role bundle
-<span class="k">Edge cases:</span>
-  - shared apps across roles -> keep, don't revoke
-  - in-flight approvals -> hold until resolved
-  - break-glass admin access -> never auto-revoke`;
-  } else if(ask.includes('warehouse') || ask.includes('sync') || ask.includes('nightly')){
-    spec =
-`<span class="k">Systems:</span> <span class="v">HRIS -> Data warehouse (Snowflake)</span>
-<span class="k">Trigger:</span> <span class="v">scheduled, nightly batch</span>
-<span class="k">Data flow:</span> <span class="v">ETL, incremental load</span>
-<span class="k">Pipeline:</span>
-  extract changed records since last run
-  transform to dimensional schema
-  load into employee_dim + headcount_fact
-<span class="k">Edge cases:</span>
-  - late-arriving records -> reconciliation pass
-  - PII columns -> masked in non-prod
-  - schema drift -> alert, don't fail silently`;
-  } else {
-    spec =
-`<span class="k">Systems:</span> <span class="v">resolved from source + destination</span>
-<span class="k">Trigger:</span> <span class="v">event or schedule (TBD in review)</span>
-<span class="k">Data flow:</span> <span class="v">direction inferred from intent</span>
-<span class="k">Next step:</span> confirm field-level mapping in workshop
-<span class="k">Edge cases:</span> flagged once systems are named`;
-  }
-  document.getElementById('req-out').innerHTML = spec;
+/* SA2 - requirements translator.
+   Worked examples render instantly from specs written in advance; anything the visitor
+   types goes to Claude through /api/translate, and the plain-text reply (fixed headings)
+   is parsed into the same spec layout. */
+const SX_EXAMPLES = [
+ {label:'Closed deals to the roadmap',
+  ask:'When a deal closes in Salesforce, create the matching feature request in our roadmap tool so product sees what sales promised.',
+  spec:{
+   'SYSTEMS TOUCHED':['Salesforce (Opportunity, Account)','Roadmap tool (feature requests, via its REST API)','A small integration service in between, which holds the credentials'],
+   'TRIGGER':['Opportunity stage changes to Closed Won (Salesforce Change Data Capture event)'],
+   'DATA FLOW':['Salesforce publishes the change event','The service reads the opportunity and its "features promised" field','For each promised feature, find an existing request or create one, and link the customer and deal value','Write the roadmap IDs back to the opportunity so the link is visible in Salesforce'],
+   'FIELD MAPPING':[['Opportunity.Features_Promised__c','Feature request title (one per item)'],['Account.Name','Customer'],['Opportunity.Amount','Linked deal value'],['Opportunity.Id','External ID, used to avoid duplicates']],
+   'EDGE CASES':['The same feature promised in two deals: link both, never create a duplicate','A deal reopened after Closed Won: flag the link, do not delete it','Roadmap API unavailable: retry with backoff, then queue for review','Free-text feature names that do not match: send to a person to map'],
+   'OPEN QUESTIONS':['Who owns the mapping from sales wording to roadmap features?','Should deal value be visible to everyone in the roadmap tool?']}},
+ {label:'New hire to the right GL codes',
+  ask:'When HR adds a new hire, set them up in the ERP with the right general ledger codes for their department.',
+  spec:{
+   'SYSTEMS TOUCHED':['HR system (employee record)','ERP general ledger module','A lookup table owned by Finance: department to GL segment'],
+   'TRIGGER':['employee.created event from the HR system'],
+   'DATA FLOW':['Receive the event and read the full employee record','Look up the GL segment for the department','Create or update the employee in the ERP with that coding','Anything without a mapping goes to a Finance review queue'],
+   'FIELD MAPPING':[['department','GL segment (from the lookup table)'],['employee_id','Employee reference in the ERP'],['start_date','Effective date'],['employment_type','Contractor or employee GL account']],
+   'EDGE CASES':['Department has no GL mapping yet: hold for Finance, do not guess','Start date in the middle of a period: apply the proration rule','Contractor converted to employee: close the old coding, open the new'],
+   'OPEN QUESTIONS':['Who maintains the department to GL table when a department is added?','Is the HR system or the ERP the source of truth for cost center?']}},
+ {label:'Remove access when someone changes team',
+  ask:'When someone moves to a different team, remove the apps they no longer need and give them the new team’s apps.',
+  spec:{
+   'SYSTEMS TOUCHED':['HR system (department change)','Identity provider, e.g. Okta (groups)','The apps those groups grant access to'],
+   'TRIGGER':['employee.department_changed event'],
+   'DATA FLOW':['Work out the app set for the old team and the new team','Remove group memberships that only the old team needs','Add the new team’s groups','Record every change for the access review'],
+   'FIELD MAPPING':[['new department','Role bundle (set of identity groups)'],['manager_id','Approver for any exception'],['effective_date','When the change is applied']],
+   'EDGE CASES':['Apps both teams use: keep, never remove and re-add','Admin or break-glass access: never removed automatically, sent for review','Pending approvals in flight: hold until they resolve'],
+   'OPEN QUESTIONS':['Is there a grace period before old access is removed?','Who signs off on exceptions?']}},
+ {label:'Nightly usage data to the warehouse',
+  ask:'Load our product usage data into the data warehouse every night so analytics can report on it.',
+  spec:{
+   'SYSTEMS TOUCHED':['Product database (usage events)','Data warehouse, e.g. Snowflake or BigQuery','A scheduler that runs the job and alerts on failure'],
+   'TRIGGER':['Scheduled, nightly after the business day closes'],
+   'DATA FLOW':['Extract records changed since the last successful run','Transform into the reporting model (accounts, users, daily usage)','Load incrementally, then run row-count and total checks','Mark the run complete only when the checks pass'],
+   'FIELD MAPPING':[['events.account_id','dim_account.account_key'],['events.user_id','dim_user.user_key'],['events.created_at','fact_usage.event_date (in the account’s time zone)'],['events.type','fact_usage.event_type']],
+   'EDGE CASES':['Records that arrive late: a reconciliation pass picks them up','Personal data columns: masked outside production','Source schema changes: alert and stop, never load silently'],
+   'OPEN QUESTIONS':['How fresh does the data need to be: daily, or closer to real time?','Who is paged if the nightly run fails?']}},
+];
+const SX_ORDER = ['SYSTEMS TOUCHED','TRIGGER','DATA FLOW','FIELD MAPPING','EDGE CASES','OPEN QUESTIONS'];
+const SX_TITLE = {'SYSTEMS TOUCHED':'Systems touched','TRIGGER':'Trigger','DATA FLOW':'Data flow','FIELD MAPPING':'Field mapping','EDGE CASES':'Edge cases','OPEN QUESTIONS':'Open questions for the customer'};
+const SX_LIMIT = 3;
+let sxActive = -1;
+
+function sxEsc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function sxUsed(){ return +(sessionStorage.getItem('sxLive') || 0); }
+
+function sxRender(spec, ask, source){
+  let h = `<div class="sx-dh"><span class="sx-dt">Technical spec, first draft</span><span class="sx-src ${source.cls}">${source.text}</span></div>`;
+  h += `<p class="sx-ask"><span>Request</span>${sxEsc(ask)}</p>`;
+  SX_ORDER.forEach((k, i) => {
+    const v = spec[k]; if (!v || !v.length) return;
+    let body;
+    if (k === 'FIELD MAPPING' && v.every(r => Array.isArray(r))) {
+      body = '<table class="sx-map"><thead><tr><th>From</th><th></th><th>To</th></tr></thead><tbody>' +
+        v.map(r => `<tr><td>${sxEsc(r[0])}</td><td class="sx-ar">&rarr;</td><td>${sxEsc(r[1])}</td></tr>`).join('') + '</tbody></table>';
+    } else if (k === 'DATA FLOW') {
+      body = '<ol class="sx-ol">' + v.map(x => `<li>${sxEsc(x)}</li>`).join('') + '</ol>';
+    } else {
+      body = '<ul class="sx-ul">' + v.map(x => `<li>${sxEsc(x)}</li>`).join('') + '</ul>';
+    }
+    h += `<section class="sx-s" style="--d:${i * 60}ms"><h5>${SX_TITLE[k]}</h5>${body}</section>`;
+  });
+  document.getElementById('req-out').innerHTML = h;
 }
-runReq();
+
+/* Parse Claude's plain-text reply: a heading line per section, then lines below it. */
+function sxParse(text){
+  const spec = {}; let cur = null;
+  text.split('\n').forEach(raw => {
+    const line = raw.replace(/\*\*/g, '').trim();
+    if (!line) return;
+    const head = line.replace(/[:#]/g, '').trim().toUpperCase();
+    if (SX_ORDER.includes(head)) { cur = head; spec[cur] = []; return; }
+    if (!cur) return;
+    let item = line.replace(/^([-*•]|\d+[.)])\s*/, '');
+    if (cur === 'FIELD MAPPING') {
+      const parts = item.split(/\s*(?:->|→|=>)\s*/);
+      if (parts.length >= 2) { spec[cur].push([parts[0], parts.slice(1).join(' → ')]); return; }
+    }
+    spec[cur].push(item);
+  });
+  if (spec['FIELD MAPPING'] && !spec['FIELD MAPPING'].every(r => Array.isArray(r)))
+    spec['FIELD MAPPING'] = spec['FIELD MAPPING'].map(r => Array.isArray(r) ? r.join(' → ') : r);
+  return Object.keys(spec).length >= 3 ? spec : null;
+}
+
+function sxReveal(){
+  if (window.innerWidth < 760) document.getElementById('req-out').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function sxShowExample(i, quiet){
+  sxActive = i;
+  const ex = SX_EXAMPLES[i];
+  document.getElementById('req-in').value = ex.ask;
+  document.querySelectorAll('#sx-ex .sx-chip').forEach((c, j) => c.classList.toggle('on', j === i));
+  sxRender(ex.spec, ex.ask, {cls:'ex', text:'Worked example'});
+  sxButton();
+  if (!quiet) sxReveal();
+}
+
+function sxTyped(){
+  if (sxActive >= 0 && document.getElementById('req-in').value !== SX_EXAMPLES[sxActive].ask) {
+    sxActive = -1;
+    document.querySelectorAll('#sx-ex .sx-chip').forEach(c => c.classList.remove('on'));
+  }
+  sxButton();
+}
+
+function sxButton(){
+  const btn = document.getElementById('live-btn'), t = document.getElementById('sx-go-t');
+  const left = SX_LIMIT - sxUsed();
+  btn.disabled = left <= 0 || !document.getElementById('req-in').value.trim();
+  t.textContent = left <= 0 ? 'Live drafts used for this visit' : 'Draft it with Claude';
+}
+
+function sxLoading(ask){
+  const steps = ['Reading the request', 'Identifying the systems', 'Mapping the fields', 'Writing the edge cases'];
+  document.getElementById('req-out').innerHTML =
+    `<div class="sx-dh"><span class="sx-dt">Technical spec, first draft</span><span class="sx-src live">Claude is writing</span></div>` +
+    `<p class="sx-ask"><span>Request</span>${sxEsc(ask)}</p>` +
+    `<div class="sx-load"><span class="sx-step" id="sx-step">${steps[0]}</span><i></i><i></i><i></i><i></i></div>`;
+  let n = 0;
+  return setInterval(() => { const el = document.getElementById('sx-step'); if (el) el.textContent = steps[++n % steps.length]; }, 1400);
+}
+
+async function runLiveReq(){
+  const ask = document.getElementById('req-in').value.trim();
+  const note = document.getElementById('live-note'), btn = document.getElementById('live-btn');
+  if (!ask || sxUsed() >= SX_LIMIT) return;
+  btn.disabled = true;
+  document.querySelectorAll('#sx-ex .sx-chip').forEach(c => c.classList.remove('on'));
+  const t0 = performance.now(), tick = sxLoading(ask);
+  sxReveal();
+  try {
+    const res = await fetch('/api/translate', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({task:'spec', ask})});
+    if (!res.ok) throw new Error('status ' + res.status);
+    const data = await res.json();
+    const spec = data.spec && sxParse(data.spec);
+    if (!spec) throw new Error('unreadable reply');
+    sessionStorage.setItem('sxLive', sxUsed() + 1);
+    const secs = ((performance.now() - t0) / 1000).toFixed(1);
+    sxRender(spec, ask, {cls:'live', text:`Live from Claude, ${secs}s`});
+    const left = SX_LIMIT - sxUsed();
+    note.textContent = left > 0 ? `That was a real Claude API call. ${left} live draft${left > 1 ? 's' : ''} left this visit.` : 'That was a real Claude API call. Live drafts are used up for this visit; the examples still work.';
+  } catch (err) {
+    document.getElementById('req-out').innerHTML =
+      `<div class="sx-dh"><span class="sx-dt">Technical spec, first draft</span><span class="sx-src err">Live call unavailable</span></div>` +
+      `<p class="sx-empty">Claude could not be reached just now. Open one of the worked examples to see a full spec, or try again in a moment.</p>`;
+  } finally {
+    clearInterval(tick);
+    sxButton();
+  }
+}
+
+(function sxInit(){
+  const box = document.getElementById('sx-ex'); if (!box) return;
+  box.innerHTML = SX_EXAMPLES.map((e, i) => `<button type="button" class="sx-chip" onclick="sxShowExample(${i})">${e.label}</button>`).join('');
+  sxShowExample(0, true);
+})();
+
 
 /* SA3 - gap scorecard */
 const gaps = [
@@ -460,7 +567,7 @@ const tree = {
 function renderTree(node, path){
   const box = document.getElementById('tree-box');
   let html = '';
-  if(path.length) html += `<div class="tree-path">${path.join('  ->  ')}</div>`;
+  if(path.length) html += `<div class="tree-path">${path.join('  →  ')}</div>`;
   if(node.answer){
     html += `<div class="tree-answer"><div class="ta-label">Root cause + fix</div>${node.answer}</div>`;
     html += `<button class="proto-btn" style="margin-top:12px;" onclick="startTree()">↺ Start over</button>`;
@@ -477,7 +584,8 @@ function renderTree(node, path){
   window._treePath = path;
 }
 function treeStep(i){
-  const chosen = window._treeNode.opts[i];
+  const chosen = window._treeNode && window._treeNode.opts && window._treeNode.opts[i];
+  if(!chosen) return;
   const newPath = [...window._treePath, chosen.label];
   renderTree(chosen.next || {answer:chosen.answer}, newPath);
 }
@@ -493,9 +601,9 @@ function runHealth(){
   const el = document.getElementById('h-score');
   el.textContent = score;
   let color, rec;
-  if(score>=70){ color='var(--mint)'; rec='Healthy - candidate for expansion conversation.'; }
-  else if(score>=45){ color='var(--amber)'; rec='Watch - schedule an architecture review to deepen adoption.'; }
-  else { color='var(--red)'; rec='At risk - proactive intervention needed before renewal.'; }
+  if(score>=70){ color='var(--mint)'; rec='Healthy: a candidate for an expansion conversation.'; }
+  else if(score>=45){ color='var(--amber)'; rec='Watch: schedule an architecture review to deepen adoption.'; }
+  else { color='var(--red)'; rec='At risk: act before the renewal.'; }
   el.style.color = color;
   document.getElementById('h-rec').textContent = rec;
 }
@@ -503,20 +611,21 @@ runHealth();
 
 /* SA8 - consolidation calculator */
 const tools = [
-  {name:"Standalone HRIS", price:1200, on:true},
-  {name:"Separate payroll provider", price:900, on:true},
-  {name:"IT / identity tool", price:800, on:true},
-  {name:"Expense management", price:600, on:false},
-  {name:"Benefits admin platform", price:700, on:true},
-  {name:"Contractor payments tool", price:400, on:false}
+  {name:"Standalone feedback inbox", price:1100, on:true},
+  {name:"Separate roadmap tool", price:950, on:true},
+  {name:"Survey tool", price:600, on:true},
+  {name:"Support-ticket tagger", price:500, on:true},
+  {name:"Feature voting portal", price:400, on:false},
+  {name:"User research repository", price:700, on:false}
 ];
+const usd = n => '$' + n.toLocaleString('en-US');
 function renderConsol(){
   const list = document.getElementById('consol-list');
   list.innerHTML = '';
   tools.forEach((t,i)=>{
     const row = document.createElement('label');
     row.className = 'consol-item';
-    row.innerHTML = `<input type="checkbox" ${t.on?'checked':''} onchange="toggleTool(${i})" onclick="event.stopPropagation()"> <span>${t.name}</span> <span class="price">$${t.price}/mo</span>`;
+    row.innerHTML = `<input type="checkbox" ${t.on?'checked':''} onchange="toggleTool(${i})" onclick="event.stopPropagation()"> <span>${t.name}</span> <span class="price">${usd(t.price)}/mo</span>`;
     list.appendChild(row);
   });
   const current = tools.filter(t=>t.on).reduce((s,t)=>s+t.price,0);
@@ -525,7 +634,7 @@ function renderConsol(){
   const integrations = tools.filter(t=>t.on).length;
   const savedPct = current? Math.round(saved/current*100):0;
   document.getElementById('consol-out').innerHTML =
-    `Current stack: $${current}/mo across ${integrations} tools<br>Consolidated: $${consolidated}/mo · <span class="save">$${saved}/mo saved</span> (${savedPct}%)<br><span style="color:var(--text-dim);font-size:11px">${Math.max(0,integrations-1)} integration points eliminated</span>`;
+    `Current stack: ${usd(current)}/mo across ${integrations} tools<br>On one platform: ${usd(consolidated)}/mo (modeled) · <span class="save">${usd(saved)}/mo saved</span> (${savedPct}%)<br><span style="color:var(--text-dim);font-size:11px">${Math.max(0,integrations-1)} integration points eliminated</span>`;
 }
 function toggleTool(i){ tools[i].on = !tools[i].on; renderConsol(); }
 renderConsol();

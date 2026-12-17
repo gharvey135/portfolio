@@ -49,7 +49,7 @@ VENUES = [
   links=[("demo","https://lobby-booking.plain-wood-cd17.workers.dev/book","See the live booking page"),
          ("demo","https://lobby-booking.plain-wood-cd17.workers.dev/waitlist","See the live waitlist"),
          ("code","https://github.com/gharvey135/lobby-booking","Booking code"),
-         ("demo","https://georgia-sa-portfolio.vercel.app/samples/lobby-table-spend.html","See one night of table spend"),
+         ("demo","https://georgia-sa-portfolio.vercel.app/samples/lobby-table-spend","See one night of table spend"),
          ("doc","https://github.com/gharvey135/venue-integration#running-in-production-at-the-lobby","Read the write-up")],
   proto="",
  ),

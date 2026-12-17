@@ -35,8 +35,74 @@ Concrete, not generic. Plain text. Under 150 words.`
 
 let resolvedModel = null;
 
+// ---- Abuse limits -------------------------------------------------------
+// The browser's 3-per-visit counter is a courtesy, not a control: anyone can
+// call this endpoint directly. These checks run on the server for every call.
+//
+// Counters live in this function instance's memory. Vercel reuses a warm
+// instance across many requests, so this stops a burst or a loop from one
+// client, but separate instances keep separate counts. The hard ceilings are
+// a Vercel Firewall rate-limit rule on this path and a spend limit on the
+// Anthropic account.
+const LIMITS = {
+  perIpMinute: 5,    // one person drafting quickly
+  perIpHour: 20,     // a long session
+  globalHour: 60,    // everyone together, per instance
+  globalDay: 300,
+};
+const MAX_BODY = 4000; // bytes; the page caps input at 600 characters
+const ALLOWED_ORIGIN = /^https:\/\/georgia-sa-portfolio(-[a-z0-9-]+)?\.vercel\.app$|^http:\/\/localhost(:\d+)?$/;
+
+const buckets = new Map(); // key -> { n, reset }
+function hit(key, limit, windowMs, now) {
+  let b = buckets.get(key);
+  if (!b || now >= b.reset) { b = { n: 0, reset: now + windowMs }; buckets.set(key, b); }
+  if (b.n >= limit) return Math.ceil((b.reset - now) / 1000);
+  b.n += 1;
+  return 0;
+}
+function sweep(now) {
+  if (buckets.size < 5000) return;
+  for (const [k, b] of buckets) if (now >= b.reset) buckets.delete(k);
+}
+function clientIp(req) {
+  const h = req.headers || {};
+  return String(h['x-real-ip'] || (h['x-forwarded-for'] || '').split(',')[0] || 'unknown').trim();
+}
+// Returns seconds to wait, or 0 if the call may go ahead. Checks every limit
+// before counting, so a refused call does not use up anyone's allowance.
+function rateLimit(ip, now = Date.now()) {
+  sweep(now);
+  const rules = [
+    ['ip:m:' + ip, LIMITS.perIpMinute, 60e3],
+    ['ip:h:' + ip, LIMITS.perIpHour, 3600e3],
+    ['all:h', LIMITS.globalHour, 3600e3],
+    ['all:d', LIMITS.globalDay, 86400e3],
+  ];
+  for (const [k, limit] of rules) {
+    const b = buckets.get(k);
+    if (b && now < b.reset && b.n >= limit) return Math.ceil((b.reset - now) / 1000);
+  }
+  for (const [k, limit, win] of rules) hit(k, limit, win, now);
+  return 0;
+}
+
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+
+  // Only this site's pages may call it. A script can fake the header, so this
+  // keeps other websites from embedding the demo; the limits below do the rest.
+  const origin = (req.headers && req.headers.origin) || '';
+  if (!ALLOWED_ORIGIN.test(origin)) return res.status(403).json({ error: 'Forbidden' });
+
+  const size = Number((req.headers && req.headers['content-length']) || 0);
+  if (size > MAX_BODY) return res.status(413).json({ error: 'Request too large' });
+
+  const wait = rateLimit(clientIp(req));
+  if (wait) {
+    res.setHeader('Retry-After', String(wait));
+    return res.status(429).json({ error: 'Too many requests', retryAfter: wait });
+  }
 
   const key = process.env.ANTHROPIC_API_KEY || process.env.CLAUDE_API_KEY || process.env.ANTHROPIC_KEY;
   if (!key) return res.status(500).json({ error: 'API key not configured' });
@@ -88,3 +154,7 @@ module.exports = async function handler(req, res) {
     return res.status(500).json({ error: 'Request failed', detail: String(err).slice(0, 200) });
   }
 };
+
+module.exports.rateLimit = rateLimit;
+module.exports.LIMITS = LIMITS;
+module.exports.ALLOWED_ORIGIN = ALLOWED_ORIGIN;

@@ -481,6 +481,7 @@ async function runLiveReq(){
   sxReveal();
   try {
     const res = await fetch('/api/translate', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({task:'spec', ask})});
+    if (res.status === 429) throw Object.assign(new Error('limited'), {limited: true});
     if (!res.ok) throw new Error('status ' + res.status);
     const data = await res.json();
     const spec = data.spec && sxParse(data.spec);
@@ -493,7 +494,9 @@ async function runLiveReq(){
   } catch (err) {
     document.getElementById('req-out').innerHTML =
       `<div class="sx-dh"><span class="sx-dt">Technical spec, first draft</span><span class="sx-src err">Live call unavailable</span></div>` +
-      `<p class="sx-empty">Claude could not be reached just now. Open one of the worked examples to see a full spec, or try again in a moment.</p>`;
+      (err.limited
+        ? `<p class="sx-empty">The live demo is busy right now, so it is pausing new drafts for a few minutes. The worked examples above show full specs in the meantime.</p>`
+        : `<p class="sx-empty">Claude could not be reached just now. Open one of the worked examples to see a full spec, or try again in a moment.</p>`);
   } finally {
     clearInterval(tick);
     sxButton();

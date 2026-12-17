@@ -123,7 +123,7 @@ AI_BUILDS = [
  ("model-eval-dashboard","Which Claude model should run a production routing job? Haiku, Sonnet and Opus on the same eval, 3 runs each, scored on accuracy, latency, cost and safety. Real results for $1.29.","Python","61 tests"),
  ("enterprise-sso-rbac","Enterprise SSO (OIDC and SAML) and role-based access for an internal app: IdP groups to roles, deny by default, hash-chained audit log, 70 adversarial tests.","Python","126 tests"),
  ("sla-escalation-engine","Spots support tickets about to breach SLA and escalates exactly once: business-hours clocks, pause and resume, a 75/90/100% ladder, safe across multiple workers.","Python","116 tests"),
- ("llm-gateway","Internal LLM gateway with virtual keys, routing, fallback, caching and budget enforcement. 92% availability against 69% calling the model directly under injected outages.","Python","89 tests"),
+ ("llm-gateway","Internal LLM gateway with virtual keys, routing, fallback, caching and budget enforcement. In a simulated full outage of the primary provider it served 87% of requests, against 0% calling the provider directly.","Python","89 tests"),
  ("ci-fix-agent","Coding agent that turns a failing CI run into a verified fix or a written diagnosis, and is blocked from editing tests, touching CI config or leaking secrets.","Python","101 tests"),
  ("rag-grounded-citations","Handbook Q&A where every sentence cites the exact source span or is dropped. Refuses when unsupported, skips superseded policies, blocks prompt injection in documents.","Python","48 tests"),
  ("exec-assistant-mcp","Turns an exec's Gmail, Calendar and Slack into a morning brief, cross-timezone scheduling and inbox triage. Writes are drafts only.","Python","64 tests"),

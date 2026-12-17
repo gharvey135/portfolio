@@ -1,0 +1,72 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css"><style>
+:root{--g:167,139,250}
+.kpis{grid-template-columns:repeat(5,1fr)}
+.main{display:grid;grid-template-columns:1fr 290px;gap:14px;margin-top:14px}
+.hd,.r{display:grid;grid-template-columns:150px 1fr 128px;align-items:center;gap:10px;padding:0 16px}
+.hd{height:30px;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:#6f717c;border-bottom:1px solid #1f2128}
+.r{height:37px;font-size:12.5px}
+.r+.r{border-top:1px solid #1a1c22}
+.nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.docs{display:flex;gap:5px}
+.docs i{font-style:normal;font:500 9.5px "JetBrains Mono",monospace;padding:3px 0;width:38px;text-align:center;border-radius:5px;border:1px solid #262833;color:#4d4f5a}
+.docs i.y{color:#c4b5fd;background:rgba(167,139,250,.12);border-color:rgba(167,139,250,.3)}
+.st{justify-self:start;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.st.v{color:#4ade80;background:rgba(74,222,128,.1)}
+.st.w{color:#fbbf24;background:rgba(251,191,36,.1)}
+.st.u{color:#fb7185;background:rgba(251,113,133,.12)}
+.st.n{color:#8b8d98;background:#1a1b21}
+.st.rv{color:#93c5fd;background:rgba(147,197,253,.1)}
+.side{display:flex;flex-direction:column;gap:14px}
+.al{padding:4px 0 6px}
+.grp{padding:10px 16px 4px;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;font-weight:600}
+.m{margin:6px 12px;padding:10px 12px;border-radius:11px;background:#15161c;border:1px solid #22242c}
+.m b{display:block;font-size:12.5px;font-weight:600}
+.m span{display:block;margin-top:3px;font-size:11.5px;color:#8b8d98}
+.m.u{border-left:3px solid #fb7185}.m.w{border-left:3px solid #fbbf24}
+.safe{padding:12px 14px;font-size:11.5px;line-height:1.55;color:#8b8d98}
+.safe b{color:#e9e9ee;font-weight:600}
+</style></head><body>
+<div class="top">
+ <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg></div>
+ <div class="ttl"><b>Staff compliance &middot; weekly snapshot</b><span>Rebuilt Thu Sep 3, 2026 from 7 document folders &middot; synthetic roster</span></div>
+ <div class="pills"><i class="on">Venue A</i><i>Venue B</i></div>
+</div>
+<div class="kpis">
+ <div class="kpi"><small>Active staff</small><b>11</b></div>
+ <div class="kpi"><small>File complete</small><b>36%<em>4 of 11</em></b></div>
+ <div class="kpi"><small>TABC lapsed</small><b class="bad">2</b></div>
+ <div class="kpi"><small>Expiring &le; 30 days</small><b class="warn">3</b></div>
+ <div class="kpi"><small>Exceptions flagged</small><b style="color:#93c5fd">5</b></div>
+</div>
+<div class="main">
+ <div class="panel">
+  <div class="hd"><span>Employee</span><span>Documents on file</span><span>TABC certification</span></div>
+  <div id="rows"></div>
+ </div>
+ <div class="side">
+  <div class="panel al">
+   <div class="ph">Reminders drafted <span>not sent</span></div>
+   <div class="grp bad">Urgent</div>
+   <div class="m u"><b>Dashiell Pemberton</b><span>Lapsed Nov 3, 2025 &middot; cannot serve</span></div>
+   <div class="m u"><b>Theo Vanderbilt</b><span>Lapsed Jul 10, 2026 &middot; cannot serve</span></div>
+   <div class="m u"><b>Marisol Arriaga</b><span>Expires Sep 18 &middot; 15 days</span></div>
+   <div class="grp warn">Warning</div>
+   <div class="m w"><b>Nico Castellanos</b><span>Expires Sep 25 &middot; 22 days</span></div>
+   <div class="m w"><b>Kai Thornbury</b><span>Expires Oct 3 &middot; 30 days</span></div>
+  </div>
+  <div class="panel safe"><b>Presence, never the numbers.</b> Reads filenames only. No ID or SSN value is ever stored.</div>
+ </div>
+</div>
+<script>
+const K=["W4","TABC","ID","SSN","COMP","DD"];
+const R=[["Avery Blackwood","W4,TABC,ID,SSN,COMP,DD","v","Valid to Apr 2028"],["Dashiell Pemberton","TABC","u","Lapsed"],
+["Ines Falconer","W4,TABC,ID,COMP,DD","v","Valid to Oct 4"],["Kai Thornbury","W4,TABC,ID,SSN,COMP,DD","w","30 days left"],
+["Lucia Marchetti","ID,SSN","n","Not on file"],["Marisol Arriaga","W4,TABC,ID,SSN","u","15 days left"],
+["Nadia Okonkwo","W4,ID,SSN,DD","n","Not on file"],["Nico Castellanos","W4,TABC,DD","w","22 days left"],
+["Rowan Whitlock","W4,TABC","rv","Scan unreadable"],["Simone Delacroix","W4,DD","n","Not on file"],["Theo Vanderbilt","W4,TABC,DD","u","Lapsed"]];
+document.getElementById('rows').innerHTML=R.map(([n,d,s,l])=>{const h=d.split(',');
+return `<div class="r"><span class="nm">${n}</span><span class="docs">${K.map(k=>`<i class="${h.includes(k)?'y':''}">${k}</i>`).join('')}</span><span class="st ${s}">${l}</span></div>`}).join('');
+</script></body></html>

@@ -142,7 +142,7 @@
 
 <section class="wp-sec"><div class="wrap wp-two">
   <aside class="wp-facts">
-    <div><div class="wp-k">My role</div><p class="wp-v">Sole engineer and co-owner of the venue. Worked out the money rules with the managers, built it, and keep it running.</p></div>
+    <div><div class="wp-k">My role</div><p class="wp-v">Sole engineer and co-owner of the venue.</p></div>
     <div><div class="wp-k">Stack</div><div class="wp-stack"><span>JavaScript</span><span>Cloudflare Workers</span><span>Toast API</span><span>Cloudflare D1</span></div></div>
     <div><div class="wp-k">Status</div><p class="wp-v">In production. The live page is private; the public sample is one real night with names removed.</p></div>
   </aside>
@@ -152,8 +152,8 @@
 <section class="wp-sec wp-hl"><div class="wrap">
   <div class="wp-hl-k">Highlights</div>
   <div class="wp-hl-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg></div>
-  <p class="wp-hl-s">A number a manager acts on mid-shift has to match the point-of-sale system to the penny.</p>
-  <div class="wp-grid"><div class="wp-card"><span class="n">01</span><h3>Ties to Toast to the penny</h3><p>Subtotals use Toast's own check amount. Checked against all 1,006 orders on one night, and the server attribution reproduces Toast's per-server sales for 11 of 12 servers exactly.</p></div><div class="wp-card"><span class="n">02</span><h3>Knows what night it is</h3><p>The business date rolls over at 4am, so a 1:30am check counts toward the night before, without anyone setting a date.</p></div><div class="wp-card"><span class="n">03</span><h3>Separate parties stay separate</h3><p>A table resold during the night shows as two seatings, never combined. A bill split across cards is summed into one seating and labelled.</p></div><div class="wp-card"><span class="n">04</span><h3>Open checks are flagged</h3><p>A check that is still open has an amber border, because its total can still grow, and is marked when the card surcharge has not been added yet.</p></div><div class="wp-card"><span class="n">05</span><h3>Voids and declines are excluded</h3><p>Voided or deleted orders and checks, and declined or voided payments, never count toward a table's spend.</p></div><div class="wp-card"><span class="n">06</span><h3>Private by default</h3><p>Requests without the access key, held as a Worker secret, get a 401. The public sample has no refresh and no date navigation, so it cannot reach the live service.</p></div></div>
+  <p class="wp-hl-s">A number a manager acts on mid-shift has to match the point-of-sale system to the penny, and it needs to move just as quickly as the team.</p>
+  <div class="wp-grid"><div class="wp-card"><span class="n">01</span><h3>Speed and accessibility are a revenue factor</h3><p>Running to a POS terminal across a crowded venue wastes time, and things get missed when service moves fast. Staff always have their phones, so they see live spend from anywhere on the floor.</p></div><div class="wp-card"><span class="n">02</span><h3>Always the right service night</h3><p>The business date rolls over automatically at 4am, so late-night checks stay tied to the night they belong to, with zero manual filtering.</p></div><div class="wp-card"><span class="n">03</span><h3>Separate parties stay separate</h3><p>A table resold during the night shows as two seatings, never combined. A bill split across cards is summed into one seating and labelled.</p></div><div class="wp-card"><span class="n">04</span><h3>Open checks are flagged</h3><p>A check that is still open has an amber border, because its total can still grow, and is marked when the card surcharge has not been added yet.</p></div><div class="wp-card"><span class="n">05</span><h3>Only real revenue counts</h3><p>Voided checks, deleted orders and declined payments are excluded automatically, so managers only act on money that was actually made.</p></div><div class="wp-card"><span class="n">06</span><h3>Private by default</h3><p>Requests without the access key, held as a Worker secret, get a 401. The public sample has no refresh and no date navigation, so it cannot reach the live service.</p></div></div>
   
 </div></section>
 
@@ -162,10 +162,7 @@
   <div><p class="wp-try">The live page is private because it shows live sales. The sample is one real night, Saturday October 31, with guest names removed.</p></div>
 </div></section>
 
-<section class="wp-sec"><div class="wrap wp-two">
-  <aside class="wp-facts"><div><div class="wp-k">Known limits</div><p class="wp-v">Written down so nobody finds them the hard way.</p></div></aside>
-  <ul class="wp-lim"><li>A bottle rung up with no table attached cannot be credited to any table.</li><li>Toast does not record who added each item, so a server who only adds to someone else's open check is not credited.</li><li>A tab left open after the next party arrives would merge the two seatings.</li></ul>
-</div></section>
+
 
 <section class="wp-sec wp-set"><div class="wrap">
   <h2 class="wp-h2">Part of the venue's service tools</h2>

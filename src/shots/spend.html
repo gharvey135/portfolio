@@ -1,0 +1,67 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css"><style>
+:root{--g:45,212,191}
+.kpis{grid-template-columns:repeat(4,1fr)}
+.main{display:grid;grid-template-columns:250px 1fr;gap:14px;margin-top:14px}
+.ring{padding:20px 18px;display:flex;flex-direction:column;align-items:center}
+.ring svg{width:170px;height:170px}
+.ring .cap{margin-top:10px;text-align:center;font-size:12px;color:#8b8d98;line-height:1.5}
+.areas{margin-top:16px;width:100%;display:grid;gap:8px}
+.areas div{display:flex;justify-content:space-between;font-size:12px;padding:8px 10px;border-radius:9px;background:#15161c}
+.areas b{font-weight:600}
+.rows{padding:4px 0}
+.r{display:grid;grid-template-columns:44px 64px 1fr 124px 104px;align-items:center;gap:12px;padding:6.5px 16px;font-size:12.5px}
+.r+.r{border-top:1px solid #1a1c22}
+.t{font-weight:650}
+.a{color:#7d7f8a;font-size:11.5px}
+.bar{position:relative;height:8px;border-radius:99px;background:#1c1e25}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px}
+.bar i.h{background:linear-gradient(90deg,rgba(45,212,191,.55),rgb(45,212,191))}
+.bar i.m{background:linear-gradient(90deg,rgba(251,113,133,.45),rgb(251,113,133))}
+.bar u{position:absolute;top:-4px;bottom:-4px;width:2px;border-radius:2px;background:#e9e9ee;opacity:.55}
+.amt{text-align:right;font-variant-numeric:tabular-nums}
+.amt small{color:#6f717c}
+.tag{justify-self:end;white-space:nowrap;font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;font-variant-numeric:tabular-nums}
+.tag.h{color:#5eead4;background:rgba(45,212,191,.12)}
+.tag.m{color:#fda4af;background:rgba(251,113,133,.12)}
+.tag.o{color:#fcd34d;background:rgba(251,191,36,.12)}
+</style></head><body>
+<div class="top">
+ <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+ <div class="ttl"><b>Table minimums &middot; Demo Venue</b><span>Business date Fri Sep 4, 2026 &middot; 31 orders reconciled from Toast</span></div>
+ <div class="pills"><i class="on">Item sales</i><i>Subtotal</i><i>+ Service</i><i>Card less tip</i></div>
+</div>
+<div class="kpis">
+ <div class="kpi"><small>Table spend</small><b>$26,740</b></div>
+ <div class="kpi"><small>Minimums hit</small><b class="ok">10<em>of 14</em></b></div>
+ <div class="kpi"><small>Short of minimum</small><b class="bad">4<em>1 rang nothing</em></b></div>
+ <div class="kpi"><small>Excluded</small><b>7<em>5 voided orders, 2 checks</em></b></div>
+</div>
+<div class="main">
+ <div class="panel ring">
+  <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#1c1e25" stroke-width="11"/>
+   <circle cx="60" cy="60" r="50" fill="none" stroke="rgb(45,212,191)" stroke-width="11" stroke-linecap="round" stroke-dasharray="224.4 314.16" transform="rotate(-90 60 60)"/>
+   <text x="60" y="58" text-anchor="middle" fill="#fff" font-size="27" font-weight="700" font-family="Inter">71%</text>
+   <text x="60" y="76" text-anchor="middle" fill="#7d7f8a" font-size="8" font-family="Inter">of minimums met</text></svg>
+  <div class="cap">Every table summed across all its checks, voids and declines removed.</div>
+  <div class="areas">
+   <div><span>Skyline</span><b><span class="ok">5</span> / 6</b></div>
+   <div><span>Floor</span><b><span class="ok">4</span> / 6</b></div>
+   <div><span>Stage</span><b><span class="ok">1</span> / 2</b></div>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="ph">Spend against minimum <span>white tick = minimum</span></div>
+  <div class="rows" id="rows"></div>
+ </div>
+</div>
+<script>
+const D=[["DJ1","Skyline",4369,4250],["DJ2","Skyline",1793,2000],["DJ3","Skyline",2543,2500],["DJ4","Skyline",3152,3000],["DJ5","Skyline",4495,4250],["DJ6","Skyline",2402,2250],
+["F1","Floor",1100,1000],["F2","Floor",1550,1500],["F3","Floor",621,750],["F4","Floor",1012,1000],["F5","Floor",0,750],["F6","Floor",1289,1250],["S1","Stage",860,1000,1],["S2","Stage",1350,1000]];
+const f=n=>'$'+n.toLocaleString('en-US');const MAX=1.4;
+document.getElementById('rows').innerHTML=D.map(([t,a,s,m,open])=>{const r=s/m,hit=s>=m,v=s-m;
+const w=Math.min(r,MAX)/MAX*100,tick=1/MAX*100;
+const tag=open?`<span class="tag o">Open &middot; ${v<0?'−':'+'}${f(Math.abs(v))}</span>`:s===0?`<span class="tag m">No orders</span>`:`<span class="tag ${hit?'h':'m'}">${hit?'+':'−'}${f(Math.abs(v))}</span>`;
+return `<div class="r"><span class="t">${t}</span><span class="a">${a}</span><span class="bar"><i class="${hit?'h':'m'}" style="width:${w}%"></i><u style="left:${tick}%"></u></span><span class="amt">${f(s)} <small>/ ${f(m)}</small></span>${tag}</div>`}).join('');
+</script></body></html>

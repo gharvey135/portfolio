@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Table booking page, The Lobby Social Bar, Austin | Georgia Harvey</title>
-<meta name="description" content="Guests pick a night and a table on the real floor map, and the reservation lands in the venue's booking system with nothing re-typed.">
+<meta name="description" content="Select a night, pick your table(s), and complete the reservation in real time, landing straight in the venue's system with every detail the team needs, instantly.">
 <meta property="og:title" content="Table booking page, The Lobby Social Bar, Austin | Georgia Harvey">
-<meta property="og:description" content="Guests pick a night and a table on the real floor map, and the reservation lands in the venue's booking system with nothing re-typed.">
+<meta property="og:description" content="Select a night, pick your table(s), and complete the reservation in real time, landing straight in the venue's system with every detail the team needs, instantly.">
 <meta name="theme-color" content="#08090C">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%2308090C%22/><text y=%2270%22 x=%2250%22 text-anchor=%22middle%22 font-size=%2258%22 font-family=%22monospace%22 fill=%22%23F0B429%22>G</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -131,7 +131,7 @@
 <header class="wp-hero"><div class="wrap">
   <div class="wp-eye">The Lobby Social Bar, Austin &middot; Built Oct 2026</div>
   <h1>Table booking page</h1>
-  <p class="wp-sub">Guests pick a night and a table on the real floor map, and the reservation lands in the venue's booking system with nothing re-typed.</p>
+  <p class="wp-sub">Select a night, pick your table(s), and complete the reservation in real time, landing straight in the venue's system with every detail the team needs, instantly.</p>
   <div class="wp-cta"><a class="wp-btn pri" href="https://lobby-booking.plain-wood-cd17.workers.dev/book" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.3"/><path d="M1.8 8h12.4M8 1.7c1.8 1.9 2.6 4 2.6 6.3S9.8 12.4 8 14.3C6.2 12.4 5.4 10.3 5.4 8S6.2 3.6 8 1.7z"/></svg>See the live booking page</a><a class="wp-btn" href="https://github.com/gharvey135/lobby-booking" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5"/></svg>View the code</a><a class="wp-btn" href="https://github.com/gharvey135/lobby-booking#how-a-booking-is-decided" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.5 1.8H4.3a1 1 0 0 0-1 1v10.4a1 1 0 0 0 1 1h7.4a1 1 0 0 0 1-1V5z"/><path d="M9.5 1.8V5h3.2M5.6 8.2h4.8M5.6 10.8h4.8"/></svg>Read the write-up</a></div>
   <div class="wp-shot">
     <div class="wp-bar"><i></i><i></i><i></i><span class="wp-url">lobby-booking.plain-wood-cd17.workers.dev/book</span></div>
@@ -144,16 +144,16 @@
   <aside class="wp-facts">
     <div><div class="wp-k">My role</div><p class="wp-v">Sole engineer and co-owner of the venue. Scoped it with the staff, built it, deployed it, and keep it running.</p></div>
     <div><div class="wp-k">Stack</div><div class="wp-stack"><span>JavaScript</span><span>Cloudflare Workers</span><span>TableList API</span><span>Node test runner</span></div></div>
-    <div><div class="wp-k">Status</div><p class="wp-v">In production. Bookings write straight into TableList.</p></div>
+    <div><div class="wp-k">Status</div><p class="wp-v">In production.</p></div>
   </aside>
-  <div class="wp-ov"><h2>Overview</h2><p>Bottle-service tables are sold through TableList, the venue's reservation system. Staff used to type every guest's reservation into it by hand, and a sold-out night had nowhere to send the overflow.</p><p>This page lets a guest choose a night, pick one or more tables on the real floor map, and confirm with their name, phone and party size. The reservation is created in TableList directly. There is no app, login or online payment.</p><p>Putting a booking page on TableList's API meant working around four gaps: no sandbox, no protection against double bookings, two different IDs for every table, and nowhere to store notes or party size.</p></div>
+  <div class="wp-ov"><h2>Overview</h2><p>Staff used to type every guest's reservation into the venue's booking system by hand, and a sold-out night had nowhere to send the overflow.</p><p>This page lets a guest choose a night, pick one or more tables on the real floor map, and confirm with their name, phone and party size. The reservation is created in TableList directly. There is no app, login or online payment.</p><p>Putting a self-serve booking flow on top of TableList meant solving five gaps: manual internal processes, no built-in automation, no way for guests to book independently, no protection against double bookings, and zero flexibility for building out a CRM.</p></div>
 </div></section>
 
 <section class="wp-sec wp-hl"><div class="wrap">
   <div class="wp-hl-k">Highlights</div>
   <div class="wp-hl-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg></div>
-  <p class="wp-hl-s">TableList will accept two bookings for the same table, so the page has to make sure that never reaches a guest.</p>
-  <div class="wp-grid"><div class="wp-card"><span class="n">01</span><h3>Checks before and after booking</h3><p>Before creating a reservation it reads the night's bookings. After creating it, it reads them again. If someone else landed on the same table first, the earlier booking wins and this one is cancelled before the guest sees a confirmation.</p></div><div class="wp-card"><span class="n">02</span><h3>All the tables, or none</h3><p>A guest can book several tables at once. If any one is taken, nothing is booked and the guest is told which table and shown what is still open.</p></div><div class="wp-card"><span class="n">03</span><h3>Safe by default</h3><p>There is no test account, so anything not explicitly set to live talks to a pretend TableList and shows a test-mode banner. A missing setting can never write to the real account. 34 tests run against that mock.</p></div><div class="wp-card"><span class="n">04</span><h3>Only reads are retried</h3><p>Every call has an 8 second timeout. Reads retry on rate limits; creates never do, because a retried create could double-book. A create that timed out but went through is caught by the second check.</p></div><div class="wp-card"><span class="n">05</span><h3>Works around missing fields</h3><p>TableList drops party size and has no notes field, so those details and the guest's reference code go in the reservation name, where staff see them. The right table ID is worked out from that night's existing bookings.</p></div><div class="wp-card"><span class="n">06</span><h3>Keys stay on the server</h3><p>The API key is a Worker secret read by one file. The browser only receives the table catalog, never TableList IDs or availability, and a hidden honeypot field drops simple bots.</p></div></div>
+  <p class="wp-hl-s">Real-time availability guards against double bookings before a guest ever sees a confirmation.</p>
+  <div class="wp-grid"><div class="wp-card"><span class="n">01</span><h3>Checks before and after booking</h3><p>Before creating a reservation it reads the night's bookings. After creating it, it reads them again. If someone else landed on the same table first, the earlier booking wins and this one is cancelled before the guest sees a confirmation.</p></div><div class="wp-card"><span class="n">02</span><h3>All the tables, or none</h3><p>A guest can book several tables at once. If any one is taken, nothing is booked and the guest is told which table and shown what is still open.</p></div><div class="wp-card"><span class="n">03</span><h3>Real-time by design</h3><p>Guests book themselves and staff use the same flow, so every reservation lands in one place, the foundation for a flexible CRM. If a table is taken mid-flow, the guest is prompted right away to pick another instead of getting a false confirmation.</p></div><div class="wp-card"><span class="n">04</span><h3>Only reads are retried</h3><p>Every call has an 8 second timeout. Reads retry on rate limits; creates never do, because a retried create could double-book. A create that timed out but went through is caught by the second check.</p></div><div class="wp-card"><span class="n">05</span><h3>Works around missing fields</h3><p>TableList drops party size and has no notes field, so those details and the guest's reference code go in the reservation name, where staff see them. The right table ID is worked out from that night's existing bookings.</p></div><div class="wp-card"><span class="n">06</span><h3>Keys stay on the server</h3><p>The API key is a Worker secret read by one file. The browser only receives the table catalog, never TableList IDs or availability, and a hidden honeypot field drops simple bots.</p></div></div>
   
 </div></section>
 
@@ -162,10 +162,7 @@
   <div><p class="wp-try">Browse it freely, but please do not confirm a booking: it reserves a real table. The repo's <code>npm run dev:mock</code> lets you click all the way through against a pretend TableList.</p></div>
 </div></section>
 
-<section class="wp-sec"><div class="wrap wp-two">
-  <aside class="wp-facts"><div><div class="wp-k">Known limits</div><p class="wp-v">Written down so nobody finds them the hard way.</p></div></aside>
-  <ul class="wp-lim"><li>Live writes can only be checked by hand, because there is no sandbox. Tests run against a mock built from real API responses.</li><li>The double-booking check narrows the race but cannot remove it. A booking made in TableList's own app in the same second is resolved by cancelling the later one.</li><li>The page is public and has no rate limiting beyond the honeypot.</li><li>Tables, minimums and open nights live in config, so changing them means a deploy.</li></ul>
-</div></section>
+
 
 <section class="wp-sec wp-set"><div class="wrap">
   <h2 class="wp-h2">Part of the venue's service tools</h2>

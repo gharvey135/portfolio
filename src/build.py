@@ -261,17 +261,16 @@ NAV = [("production","systems I run"),("ai","AI builds"),("runit","security"),("
 nav = ''.join(f'<a href="#{i}">{l}</a>' for i, l in NAV)
 
 HERO_MAP = flow({
-  "zones": ["The systems a business runs on", "What I do", "What the customer gets"],
+  "zones": ["Where I plug in", "What I do", "Delivered"],
   "cols": [
-    [{"label": "CRM, support and product", "sub": "Salesforce, HubSpot, Zendesk, Jira", "icon": "cloud"},
-     {"label": "ERP, billing and payments", "sub": "NetSuite, Stripe, POS, invoicing", "icon": "receipt"},
-     {"label": "Data and identity", "sub": "warehouses, Postgres, Okta and SSO", "icon": "database"},
-     {"label": "APIs, files and AI models", "sub": "REST, webhooks, Google Workspace, Claude", "icon": "code"}],
+    [{"label": "Systems", "sub": "Salesforce, HubSpot, Zendesk, Jira, NetSuite, Stripe, POS", "icon": "cloud"},
+     {"label": "Integrations", "sub": "REST APIs, webhooks, Google Workspace, AI models (Claude)", "icon": "code"},
+     {"label": "Cloud and data", "sub": "warehouses, Postgres, hosting and deployment", "icon": "database"},
+     {"label": "Security and compliance", "sub": "Okta, SSO, access control, audit logging", "icon": "lock"}],
     [{"label": "Discovery and architecture", "sub": "the real problem, the right design", "icon": "search"},
      {"label": "Build and integrate", "sub": "secure, tested, documented", "icon": "gear"},
      {"label": "Deploy AI with controls", "sub": "evals, guardrails, a person in the loop", "icon": "robot"}],
-    [{"label": "Systems that work together", "sub": "one set of numbers everyone trusts", "icon": "check"},
-     {"label": "Answers, not exports", "sub": "reports and tools people actually use", "icon": "chart"},
+    [{"label": "Distributed systems, connected", "sub": "in sync across tools, locations and teams as the business scales", "icon": "sync"},
      {"label": "Ready for security review", "sub": "access, audit and data handling built in", "icon": "alert"},
      {"label": "A team that can own it", "sub": "runbooks, monitoring, handoff", "icon": "person"}],
   ],

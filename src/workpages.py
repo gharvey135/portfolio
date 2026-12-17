@@ -157,7 +157,11 @@ def page(p, others):
     gallery = ''.join(
         f'<figure class="wp-fig"><img src="{src}" alt="{cap}" loading="lazy" width="{gw}" height="{gh}">'
         f'<figcaption>{cap}</figcaption></figure>' for src, cap, (gw, gh) in p['gallery'])
-    limits = ''.join(f'<li>{x}</li>' for x in p['limits'])
+    limits = ''
+    if p['limits']:
+        limits = ('<section class="wp-sec"><div class="wrap wp-two">\n'
+                  '  <aside class="wp-facts"><div><div class="wp-k">Known limits</div><p class="wp-v">Written down so nobody finds them the hard way.</p></div></aside>\n'
+                  '  <ul class="wp-lim">' + ''.join(f'<li>{x}</li>' for x in p['limits']) + '</ul>\n</div></section>')
     nxt = ''.join(
         f'<a class="wp-nx" style="--g2:{o["glow"]}" href="/work/{o["slug"]}"><span class="t"><small>{FAMILY[o["family"]]["label"]}</small>'
         f'<b>{o["name"]}</b></span><span class="go">{ARROW}</span></a>' for o in others)
@@ -232,10 +236,7 @@ def page(p, others):
   <div><p class="wp-try">{p["try_note"]}</p></div>
 </div></section>
 
-<section class="wp-sec"><div class="wrap wp-two">
-  <aside class="wp-facts"><div><div class="wp-k">Known limits</div><p class="wp-v">Written down so nobody finds them the hard way.</p></div></aside>
-  <ul class="wp-lim">{limits}</ul>
-</div></section>
+{limits}
 
 <section class="wp-sec wp-set"><div class="wrap">
   {related}

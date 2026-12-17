@@ -3,10 +3,10 @@
 Layout follows a product-portfolio project view: back button, a large centred
 title, the product in a browser frame, role / stack / status beside the
 overview, then highlights, limits and the related projects.
-Content comes from venues.LOBBY_PROJECTS; links are checked so none is dropped.
+Content comes from venues.ALL_PROJECTS; links are checked so none is dropped.
 """
 from pathlib import Path
-from venues import LOBBY_PROJECTS, FITS
+from venues import ALL_PROJECTS, FITS
 from flow import flow
 from diagrams_v2 import DGM
 
@@ -113,11 +113,15 @@ CSS = '''
 .wp-fits{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font:500 12.5px var(--mono);color:var(--accent);text-decoration:none}
 .wp-fits:hover{text-decoration:underline}
 .wp-fits svg{width:13px;height:13px;flex:none}
+.wp-res{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
+.wp-res div{padding:18px 18px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg-2)}
+.wp-res b{display:block;font-size:1.75rem;letter-spacing:-.03em;color:#fff;font-weight:650}
+.wp-res span{display:block;margin-top:6px;font-size:13.5px;line-height:1.45;color:var(--tx-3)}
 .wp-foot{margin-top:96px;padding:40px 0 56px;border-top:1px solid var(--line);text-align:center;color:var(--tx-3);font-size:14px}
 .wp-foot a{color:var(--tx-2)}
 @media(max-width:900px){
   .wp-two{grid-template-columns:1fr;gap:36px}.wp-facts{position:static;display:grid;grid-template-columns:1fr 1fr;gap:22px}
-  .wp-grid{grid-template-columns:1fr 1fr}
+  .wp-grid,.wp-res{grid-template-columns:1fr 1fr}
 }
 @media(max-width:620px){
   .wp-hero{padding-top:46px}.wp-sub{font-size:15.5px}.wp-shot{margin-top:36px;border-radius:12px}
@@ -125,6 +129,12 @@ CSS = '''
   .wp-grid,.wp-next{grid-template-columns:1fr}.wp-ov p{font-size:15.5px}
 }
 '''
+
+FAMILY = {
+ 'lobby':  dict(back='/#production', label='At The Lobby'),
+ 'venues': dict(back='/#production', label='Behind both venues'),
+ 'ai':     dict(back='/#ai', label='AI build'),
+}
 
 SPARK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg>'
 
@@ -149,8 +159,18 @@ def page(p, others):
         f'<figcaption>{cap}</figcaption></figure>' for src, cap, (gw, gh) in p['gallery'])
     limits = ''.join(f'<li>{x}</li>' for x in p['limits'])
     nxt = ''.join(
-        f'<a class="wp-nx" style="--g2:{o["glow"]}" href="/work/{o["slug"]}"><span class="t"><small>Also at The Lobby</small>'
+        f'<a class="wp-nx" style="--g2:{o["glow"]}" href="/work/{o["slug"]}"><span class="t"><small>{FAMILY[o["family"]]["label"]}</small>'
         f'<b>{o["name"]}</b></span><span class="go">{ARROW}</span></a>' for o in others)
+    results = ''
+    if p.get('results'):
+        results = '<div class="wp-res">' + ''.join(f'<div><b>{n}</b><span>{t}</span></div>' for n, t in p['results']) + '</div>'
+    if p['family'] == 'lobby':
+        related = f'''<h2 class="wp-h2">Part of the venue's service tools</h2>
+  <p class="wp-lead">Three tools I built for The Lobby, used during service. Each stands on its own; together they cover the night from booking to the final check.</p>
+  {flow(DGM["lobby-service-tools"])}
+  <a class="wp-fits" href="{FITS[1]}" target="_blank" rel="noopener">{FITS[2]} {ARROW}</a>'''
+    else:
+        related = '<h2 class="wp-h2">Related work</h2>'
     title = f'{p["name"]}, {p["context"]} | Georgia Harvey'
     desc = p['line']
     return f'''<!doctype html>
@@ -173,7 +193,7 @@ def page(p, others):
 <body>
 <div class="wp" style="--glow:{glow}">
 <div class="wp-top"><div class="wrap">
-  <a class="wp-back" href="/#production"><span aria-hidden="true">&larr;</span> Back</a>
+  <a class="wp-back" href="{FAMILY[p["family"]]["back"]}"><span aria-hidden="true">&larr;</span> Back</a>
   <a class="wp-who" href="/">Georgia Harvey</a>
 </div></div>
 
@@ -185,7 +205,7 @@ def page(p, others):
   <div class="wp-cta">{cta}</div>
   <div class="wp-shot">
     <div class="wp-bar"><i></i><i></i><i></i><span class="wp-url">{p["host"]}</span></div>
-    <img src="{p["shot"]}" alt="{p["name"]} at The Lobby Social Bar" width="{w}" height="{h}" fetchpriority="high">
+    <img src="{p["shot"]}" alt="{p["name"]}" width="{w}" height="{h}" fetchpriority="high">
     {badge}
   </div>
 </div></header>
@@ -196,7 +216,7 @@ def page(p, others):
     <div><div class="wp-k">Stack</div><div class="wp-stack">{stack}</div></div>
     <div><div class="wp-k">Status</div><p class="wp-v">{p["status"]}</p></div>
   </aside>
-  <div class="wp-ov"><h2>Overview</h2>{overview}</div>
+  <div class="wp-ov"><h2>Overview</h2>{overview}{results}</div>
 </div></section>
 
 <section class="wp-sec wp-hl"><div class="wrap">
@@ -218,10 +238,7 @@ def page(p, others):
 </div></section>
 
 <section class="wp-sec wp-set"><div class="wrap">
-  <h2 class="wp-h2">Part of the venue's service tools</h2>
-  <p class="wp-lead">Three tools I built for The Lobby, used during service. Each stands on its own; together they cover the night from booking to the final check.</p>
-  {flow(DGM["lobby-service-tools"])}
-  <a class="wp-fits" href="{FITS[1]}" target="_blank" rel="noopener">{FITS[2]} {ARROW}</a>
+  {related}
   <div class="wp-next">{nxt}</div>
 </div></section>
 </main>
@@ -236,12 +253,14 @@ def page(p, others):
 
 def build():
     OUT.mkdir(exist_ok=True)
-    for p in LOBBY_PROJECTS:
+    by = {p['slug']: p for p in ALL_PROJECTS}
+    for p in ALL_PROJECTS:
         kinds = [k for k, _, _ in p['links']]
         assert kinds == ['demo', 'code', 'doc'], p['slug']
-        others = [o for o in LOBBY_PROJECTS if o is not p]
+        assert p['family'] in FAMILY, p['slug']
+        others = [by[r] for r in p['related']]
         (OUT / f'{p["slug"]}.html').write_text(page(p, others))
-    print('work pages', len(LOBBY_PROJECTS))
+    print('work pages', len(ALL_PROJECTS))
 
 
 if __name__ == '__main__':

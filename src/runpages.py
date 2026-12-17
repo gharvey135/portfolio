@@ -103,7 +103,7 @@ footer{padding:36px 0 60px;color:var(--tx-3);font-size:13px;border-top:1px solid
 '''
 
 
-def page(title, body, desc):
+def page(title, body, desc, back):
     return f'''<!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)} · Georgia Harvey</title><meta name="description" content="{e(desc)}">
@@ -111,7 +111,7 @@ def page(title, body, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
-<nav class="top"><div class="wrap"><a href="/#ai">← Georgia Harvey · AI builds</a><span class="sp"></span></div></nav>
+<nav class="top"><div class="wrap"><a href="{back}">← Back to the project</a><span class="sp"></span></div></nav>
 {body}
 </body></html>'''
 
@@ -249,7 +249,7 @@ def ci_page():
   scripted adversarial runs in the repo.</div>
 </div></section>
 <footer><div class="wrap">Source: <a href="{repo}/tree/main/benchmark" target="_blank" rel="noopener">ci-fix-agent/benchmark</a>.</div></footer>'''
-    return page('ci-fix-agent: real Claude output', body, 'The fixes, PR body and diagnosis Claude produced in the ci-fix-agent benchmark.')
+    return page('ci-fix-agent: real Claude output', body, 'The fixes, PR body and diagnosis Claude produced in the ci-fix-agent benchmark.', '/work/ci-fix-agent')
 
 
 TYPES = {'direct': 'Direct', 'direct_pdf': 'From a PDF', 'adjacent_not_covered': 'Nearby but not covered',
@@ -325,7 +325,7 @@ document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('clic
   document.querySelectorAll('details.q').forEach(q=>q.hidden=!!f&&!q.dataset.tags.split(' ').includes(f));
 }}));
 </script>'''
-    return page('rag-grounded-citations: every Claude answer', body, 'All 43 eval answers from Claude with citations and verifier decisions.')
+    return page('rag-grounded-citations: every Claude answer', body, 'All 43 eval answers from Claude with citations and verifier decisions.', '/work/rag-grounded-citations')
 
 
 def build():

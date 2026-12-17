@@ -123,22 +123,22 @@
   "cat_label": "Solutions Architecture  - 7 builds",
   "title": "tool-consolidation-roi-model",
   "status": "Concept",
-  "body": "Modeled from a real pattern at Productboard: a customer running <strong>four overlapping feedback and roadmap tools</strong> nobody had ever added up the true cost of.",
+  "body": "Modeled from a real pattern at Productboard: a customer running <strong>four overlapping feedback and roadmap tools</strong>, each with its own contract and its own integrations to keep alive.",
   "tags": [
    "Python",
-   "Cost modeling",
-   "ROI logic"
+   "Business case",
+   "Systems mapping"
   ],
-  "pain": "An enterprise customer was running a standalone feedback inbox, a separate roadmap tool, a survey tool, and a support-ticket tagger: four licenses, four integrations to maintain, and nobody had ever put a number on what the overlap actually cost.",
-  "solve": "Puts a real dollar figure on consolidating onto one platform (current spend against platform spend, plus the integrations retired), so the SA and Account Manager walk in with a business case, not a pitch.",
+  "pain": "An enterprise customer was running a standalone feedback inbox, a separate roadmap tool, a survey tool, and a support-ticket tagger: four contracts, four sets of integrations to maintain, and customer feedback split across four places. Nobody had mapped what the overlap cost them to run.",
+  "solve": "Shows what consolidating onto one platform retires (tools, renewals and duplicate integrations) and what the team gets back: one place for feedback. The SA and Account Manager walk in with a business case, not a pitch.",
   "where": "Productboard &middot; expansion solutioning",
   "steps": [
-   "In <code>Python</code>, modeled this customer's current-state monthly spend and integration count across their four overlapping tools.",
-   "Encoded the consolidation logic: which overlapping tools Productboard's platform absorbs, and the integration points that retire with them.",
-   "Output projected platform cost, monthly savings, and the number of integrations eliminated.",
+   "In <code>Python</code>, mapped the customer's current state: each tool, its contract, and every system it connects to.",
+   "Encoded the consolidation logic: which tools the platform absorbs, and which integrations collapse into one connection per system.",
+   "Output the tools, renewals and duplicate integrations retired, and where the customer's feedback would live afterwards.",
    "Walked the Account Manager through it live before the renewal call, and the model became the leave-behind."
   ],
-  "why": "Built at Productboard after seeing this exact overlap on a real enterprise account. The \"point solutions to a single platform\" case, backed by numbers instead of enthusiasm.",
+  "why": "Built at Productboard after seeing this exact overlap on a real enterprise account. The “point solutions to a single platform” case, backed by the customer's own systems instead of enthusiasm.",
   "proto": "<div class=\"proto-box\">\n          <div class=\"proto-label\">&#9656; try it: this customer's actual current stack</div>\n          <div class=\"consol-list\" id=\"consol-list\"></div>\n          <div class=\"consol-out\" id=\"consol-out\"></div></div>"
  },
  {

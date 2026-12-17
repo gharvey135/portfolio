@@ -88,3 +88,11 @@ h3.ai-gt{margin:0;font-size:1.15rem;letter-spacing:-.02em;color:#fff;font-weight
 .repo-run:hover{background:var(--accent);color:#08090C}
 .repo-run span{transition:transform .2s var(--ease)}
 .repo-run:hover span{transform:translateX(3px)}
+
+/* project cards that are demos or open source rather than live services */
+.pj-k .dot.off{background:rgb(var(--glow));box-shadow:0 0 10px rgba(var(--glow),.8)}
+.pj-k .dot.off+b{color:rgb(var(--glow))}
+/* AI builds with a project page: the whole card is the link */
+.repo.ai.has-page .repo-run{pointer-events:none}
+.repo.ai.has-page:hover .repo-run{background:var(--accent);color:#08090C}
+.repo.ai.has-page:hover .repo-run span{transform:translateX(3px)}

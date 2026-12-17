@@ -1,5 +1,5 @@
 import json, re, html
-from venues import VENUES, REPOS, AI_BUILDS, AI_GROUPS, LOBBY_PROJECTS
+from venues import VENUES, REPOS, AI_BUILDS, AI_GROUPS, LOBBY_PROJECTS, VENUE_PROJECTS
 from flow import flow
 from diagrams_v2 import DGM, SHOTS
 
@@ -99,7 +99,7 @@ def project_card(p):
 <a class="pj" data-rv href="/work/{p['slug']}" style="--glow:{p['glow']}">
   <div class="pj-h">
     <div class="pj-t">
-      <div class="pj-k"><span class="dot"></span><b>Live</b><span>{p['context']} &middot; {p['built']}</span></div>
+      <div class="pj-k"><span class="dot{'' if p.get('kicker', 'Live') == 'Live' else ' off'}"></span><b>{p.get('kicker', 'Live')}</b><span>{p['context']} &middot; {p['built']}</span></div>
       <h3 class="pj-name">{p['name']}</h3>
       <p class="pj-line">{p['line']}</p>
     </div>
@@ -107,7 +107,7 @@ def project_card(p):
   </div>
   <span class="pj-win">
     <span class="pj-bar"><i></i><i></i><i></i><span class="pj-url">{p['host']}</span></span>
-    <span class="pj-img"><img src="{p['shot']}" alt="{p['name']} at The Lobby Social Bar" loading="lazy" width="{w}" height="{h}"></span>
+    <span class="pj-img"><img src="{p['shot']}" alt="{p['name']}" loading="lazy" width="{w}" height="{h}"></span>
   </span>
   {badge}
 </a>'''
@@ -157,9 +157,15 @@ RUNIT = [
  ("Secrets and data protection",
   "Keys live in a secrets manager and are rotated, never in code, logs or the browser. Data is encrypted in transit and at rest. I collect only the fields the job needs, mask personal data outside production, and agree retention and deletion up front.",
   ["Secrets management", "Encryption", "PII minimization", "Retention and deletion"]),
+ ("Deployed in their environment",
+  "Deployed where the customer needs it: their cloud account, their private network or their own servers. Infrastructure is defined as code, development, staging and production stay separate, and network access is limited to the systems the integration actually talks to.",
+  ["Customer cloud or VPC", "Infrastructure as code", "Separate environments", "Network allowlists"]),
  ("Designed for their compliance review",
-  "I design to the frameworks the customer answers to and answer their security questionnaire and architecture review directly: where data lives, which vendors touch it, how access is granted and removed.",
-  ["SOC 2 controls", "GDPR and CCPA", "HIPAA-aware handling", "Data residency", "Vendor review"]),
+  "Before building, I map where the data flows and where it could leak. I design to the frameworks the customer answers to, and answer their security questionnaire and architecture review directly: where data lives, who can reach it, how access is granted and removed.",
+  ["Threat modeling", "SOC 2 controls", "GDPR and CCPA", "HIPAA-aware handling", "Data residency"]),
+ ("AI vendor and model risk",
+  "I know what the customer's legal team will ask about an AI provider: whether prompts are kept or used for training, where requests are processed, and which subprocessors are involved. I pick deployment options to match, such as zero data retention or a model hosted in their own cloud.",
+  ["Data retention terms", "No training on their data", "Regional processing", "DPAs and subprocessors"]),
  ("Controls for AI in production",
   "Anything a model reads is treated as untrusted. Agents call scoped tools rather than holding raw API keys, personal data is redacted before it reaches a model, a person approves anything that sends, pays or deletes, and evals measure quality before and after every change.",
   ["Prompt-injection defense", "Scoped tool access", "Human approval", "Evals and monitoring"]),
@@ -180,16 +186,22 @@ RUNIT_SEC = f'''
   <div class="sec-head" data-rv>
     <div class="sec-tag">Security and compliance<span>{len(RUNIT)}</span></div>
     <h2>Built to pass security review</h2>
-    <p class="sec-note">What I bring to every customer deployment, whatever the stack: the controls their security, legal and IT teams will ask about, designed in from the first call rather than added before launch.</p>
+    <p class="sec-note">What I bring to every customer deployment, whatever the stack. For a forward deployed engineer the security review is part of the job: these are the controls a customer's security, legal and IT teams ask about, designed in from the first call rather than added before launch.</p>
   </div>
   <div class="repos">{''.join(_runit(*r) for r in RUNIT)}</div>
 </div></section>'''
 secs = ''
 def _ai_card(b):
-    run = (f'<a class="repo-run" href="{b["run"]}">{b["run_label"]} <span aria-hidden="true">→</span></a>'
-           if b.get('run') else '')
-    return (f'<div class="repo ai" data-rv>'
-            f'<a class="repo-cover" href="https://github.com/gharvey135/{b["n"]}" target="_blank" rel="noopener" aria-label="{b["n"]} on GitHub"></a>'
+    # Builds with a project page open it; the rest open the repo.
+    if b.get('page'):
+        cover = f'<a class="repo-cover" href="{b["page"]}" aria-label="{b["n"]}: open the project"></a>'
+        run = f'<span class="repo-run">Open the project <span aria-hidden="true">→</span></span>'
+    else:
+        cover = (f'<a class="repo-cover" href="https://github.com/gharvey135/{b["n"]}" target="_blank" rel="noopener" '
+                 f'aria-label="{b["n"]} on GitHub"></a>')
+        run = ''
+    return (f'<div class="repo ai{" has-page" if b.get("page") else ""}" data-rv>'
+            f'{cover}'
             f'<div class="ai-kind">{b["kind"]}</div>'
             f'<div class="repo-n">{ICON["code"]}{b["n"]}</div>'
             f'<p class="ai-what">{b["what"]}</p>'
@@ -212,9 +224,10 @@ AI_SEC = f'''
 </div></section>'''
 FEATURES = ('<p class="sub-h">Live at The Lobby Social Bar. Open one for the full story.</p>'
             '<div class="pjs">' + ''.join(project_card(p) for p in LOBBY_PROJECTS) + '</div>'
-            '<p class="sub-h">Reporting and compliance behind both venues</p>')
+            '<p class="sub-h">Reporting and compliance behind both venues</p>'
+            '<div class="pjs">' + ''.join(project_card(p) for p in VENUE_PROJECTS) + '</div>')
 for sid, eyebrow, title, note, cards in SECTIONS:
-    n_items = len(cards) + (len(LOBBY_PROJECTS) if sid == "production" else 0)
+    n_items = len(cards) + (len(LOBBY_PROJECTS) + len(VENUE_PROJECTS) if sid == "production" else 0)
     lead = FEATURES if sid == "production" else ''
     secs += f'''
 <section class="sec" id="{sid}"><div class="wrap">

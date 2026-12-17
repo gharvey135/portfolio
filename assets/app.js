@@ -571,32 +571,36 @@ function runHealth(){
   document.getElementById('h-rec').textContent = rec;
 }
 runHealth();
-/* SA8 - consolidation calculator */
+/* SA8 - consolidation: what one platform retires. No prices: tools, contracts and integrations. */
 const tools = [
-  {name:"Standalone feedback inbox", price:1100, on:true},
-  {name:"Separate roadmap tool", price:950, on:true},
-  {name:"Survey tool", price:600, on:true},
-  {name:"Support-ticket tagger", price:500, on:true},
-  {name:"Feature voting portal", price:400, on:false},
-  {name:"User research repository", price:700, on:false}
+  {name:"Standalone feedback inbox", links:["Slack","Email"], on:true},
+  {name:"Separate roadmap tool", links:["Jira","Salesforce"], on:true},
+  {name:"Survey tool", links:["Salesforce"], on:true},
+  {name:"Support-ticket tagger", links:["Zendesk","Salesforce"], on:true},
+  {name:"Feature voting portal", links:["Salesforce"], on:false},
+  {name:"User research repository", links:["Slack","Google Drive"], on:false}
 ];
-const usd = n => '$' + n.toLocaleString('en-US');
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 function renderConsol(){
   const list = document.getElementById('consol-list');
   list.innerHTML = '';
   tools.forEach((t,i)=>{
     const row = document.createElement('label');
     row.className = 'consol-item';
-    row.innerHTML = `<input type="checkbox" ${t.on?'checked':''} onchange="toggleTool(${i})" onclick="event.stopPropagation()"> <span>${t.name}</span> <span class="price">${usd(t.price)}/mo</span>`;
+    row.innerHTML = `<input type="checkbox" ${t.on?'checked':''} onchange="toggleTool(${i})" onclick="event.stopPropagation()"> <span>${t.name}</span> <span class="price">connects to ${t.links.join(', ')}</span>`;
     list.appendChild(row);
   });
-  const current = tools.filter(t=>t.on).reduce((s,t)=>s+t.price,0);
-  const consolidated = Math.round(current*0.62);
-  const saved = current - consolidated;
-  const integrations = tools.filter(t=>t.on).length;
-  const savedPct = current? Math.round(saved/current*100):0;
-  document.getElementById('consol-out').innerHTML =
-    `Current stack: ${usd(current)}/mo across ${integrations} tools<br>On one platform: ${usd(consolidated)}/mo (modeled) · <span class="save">${usd(saved)}/mo saved</span> (${savedPct}%)<br><span style="color:var(--text-dim);font-size:11px">${Math.max(0,integrations-1)} integration points eliminated</span>`;
+  const on = tools.filter(t=>t.on);
+  const out = document.getElementById('consol-out');
+  if (!on.length) { out.innerHTML = 'Tick the tools this customer runs today.'; return; }
+  // Each tool keeps its own connection to every system; one platform connects to each system once.
+  const point = on.reduce((n,t)=>n+t.links.length,0);
+  const systems = new Set(on.flatMap(t=>t.links)).size;
+  const retired = on.length - 1;
+  out.innerHTML =
+    `<div class="cx"><div><small>Today</small><b>${plural(on.length,'tool')}</b><span>${plural(on.length,'contract')} to renew · ${plural(point,'integration')} to maintain · feedback in ${plural(on.length,'place')}</span></div>`+
+    `<div><small>On one platform</small><b>1 tool</b><span>1 contract · ${plural(systems,'integration')}, one per system · feedback in one place</span></div></div>`+
+    `<p class="cx-sum">${retired ? `Retires <b>${plural(retired,'tool')}</b>, <b>${plural(retired,'renewal')}</b> and <b>${plural(point-systems,'duplicate integration')}</b>.` : 'One tool already: nothing to consolidate.'}</p>`;
 }
 function toggleTool(i){ tools[i].on = !tools[i].on; renderConsol(); }
 renderConsol();

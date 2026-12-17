@@ -40,11 +40,11 @@
     "audience_note": "For customer success and product teams"
   },
   "tool-consolidation-roi-model": {
-    "human_title": "Put a dollar figure on tool overlap",
-    "plain_body": "A customer was paying for four tools that overlapped and nobody had ever added up the cost. This models what they spend now, what one platform would cost, and what they save.",
-    "plain_pain": "Nobody could say what four overlapping tools were actually costing the business every month.",
-    "plain_solve": "The sales team walks into the renewal with a real number instead of a pitch.",
-    "impact": "Four tools priced in one model",
+    "human_title": "Show what one platform retires",
+    "plain_body": "A customer was running four tools that did overlapping jobs, each with its own contract and its own connections to keep working. This maps what they run today and what moving to one platform would retire.",
+    "plain_pain": "Nobody could say what four overlapping tools cost the team to run: four renewals, a tangle of integrations, and feedback in four places.",
+    "plain_solve": "The account team walks into the renewal with the customer's own systems mapped, instead of a pitch.",
+    "impact": "Four tools down to one",
     "audience_note": "Built for an enterprise customer"
   },
   "analytics-warehouse-pipeline": {

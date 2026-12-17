@@ -259,20 +259,20 @@ DGM = {
 },
 
 "tool-consolidation-roi-model": {
-    "zones": ["Their current spend", "What I built", "What sales shows"],
+    "zones": ["What they run today", "What I built", "What sales shows"],
     "cols": [
         [
-            {"label": "Four overlapping tools", "sub": "licences and integrations", "icon": "money"},
+            {"label": "Four overlapping tools", "sub": "contracts and integrations", "icon": "gear"},
         ],
         [
-            {"label": "Cost comparison", "sub": "today versus one platform", "icon": "chart"},
+            {"label": "Systems map", "sub": "today versus one platform", "icon": "chart"},
         ],
         [
-            {"label": "Monthly saving", "sub": None, "icon": "money"},
-            {"label": "Connections dropped", "sub": "integrations retired", "icon": "check"},
+            {"label": "Tools and renewals retired", "sub": None, "icon": "check"},
+            {"label": "Duplicate integrations", "sub": "one connection per system", "icon": "cloud"},
         ],
     ],
-    "caption": "A business case with a real number",
+    "caption": "A business case built on the customer's own systems",
 },
 
 "analytics-warehouse-pipeline": {
@@ -420,7 +420,6 @@ DGM = {
 }
 
 SHOTS = {
- "lobby-service-tools": ("/assets/shots/lobby-booking.jpg", "The guest booking page, step 1, running locally in test mode", (560, 1214)),
  "venue-table-spend-demo": ("/assets/shots/venue-table-spend.jpg", "The generated report for one recorded Friday night"),
  "hr-compliance-automation": ("/assets/shots/hr-compliance.jpg", "The weekly compliance snapshot, rendered from synthetic data"),
 }

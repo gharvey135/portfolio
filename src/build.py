@@ -113,7 +113,11 @@ def project_card(p):
 </a>'''
 
 # Trimmed to keep the page focused; the entries stay in content.json.
-HIDDEN = {'ai-workflow-orchestration-pipeline', 'internal-ops-document-automation', 'vendor-renewal-radar'}
+HIDDEN = {'ai-workflow-orchestration-pipeline', 'internal-ops-document-automation', 'vendor-renewal-radar',
+          'board-update-auto-draft', 'meeting-followthrough-agent'}
+# Back office is gone; its team assistant now sits with the internal tools.
+for _e in entries:
+    if _e['title'] == 'colleague-ai-productivity-agent': _e['cat'] = 'solutions'
 entries = [e for e in entries if e['title'] not in HIDDEN]
 by_cat = {}
 for e in entries: by_cat.setdefault(e['cat'], []).append(e)
@@ -137,13 +141,9 @@ SECTIONS = [
   "Mock data or changed names are used throughout for privacy where necessary.",
   [from_entry(e) for e in by_cat.get('clients', [])]),
  ("solutions", "Internal tools", "Tools I built to do the job better",
-  "Built between engagements, for scoping, account reviews, and integration debugging. "
+  "Built between engagements, for scoping, account reviews, integration debugging, and a team assistant that answers account questions. "
   "Each one turns a task that used to need a senior engineer into something a team can run.",
   [from_entry(e) for e in by_cat.get('solutions', [])]),
- ("operations", "Back office automation", "The work nobody wants to do twice",
-  "Recurring internal work turned into something that runs on its own: "
-  "updates drafted, action items chased, and account questions answered from one place.",
-  [from_entry(e) for e in by_cat.get('operations', [])]),
  ("personal", "Side builds", "Problems I had, solved end to end",
   "Small tools for problems of my own, built properly rather than put up with.",
   [from_entry(e) for e in by_cat.get('personal', [])]),
@@ -230,6 +230,7 @@ FEATURES = ('<p class="sub-h">Live at The Lobby Social Bar. Open one for the ful
             '<p class="sub-h">Reporting and compliance behind both venues</p>'
             '<div class="pjs">' + ''.join(project_card(p) for p in VENUE_PROJECTS) + '</div>')
 for sid, eyebrow, title, note, cards in SECTIONS:
+    if not cards and sid != "production": continue
     n_items = len(cards) + (len(LOBBY_PROJECTS) + len(VENUE_PROJECTS) if sid == "production" else 0)
     lead = FEATURES if sid == "production" else ''
     grid = f'<div class="grid">{"".join(cards)}</div>' if cards else ''
@@ -260,17 +261,19 @@ secs += f'''
 </div></section>''' + RUNIT_SEC
 
 NAV = [("production","systems I run"),("ai","AI builds"),("clients","client delivery"),
-       ("solutions","internal tools"),("operations","back office"),("personal","side builds"),
-       ("studies","design studies"),("code","open source"),("runit","security")]
+       ("solutions","internal tools"),("personal","side builds"),
+       ("code","open source"),("runit","security")]
 nav = ''.join(f'<a href="#{i}">{l}</a>' for i, l in NAV)
 
 HERO_MAP = flow({
   "zones": ["Where I plug in", "What I do", "Delivered"],
   "cols": [
-    [{"label": "Systems", "sub": "Salesforce, HubSpot, Zendesk, Jira, NetSuite, Stripe, POS", "icon": "cloud"},
-     {"label": "Integrations", "sub": "REST APIs, webhooks, Google Workspace, AI models (Claude)", "icon": "code"},
-     {"label": "Cloud and data", "sub": "warehouses, Postgres, hosting and deployment", "icon": "database"},
-     {"label": "Security and compliance", "sub": "Okta, SSO, access control, audit logging", "icon": "lock"}],
+    [{"label": "Systems", "icon": "cloud"},
+     {"label": "Integrations", "icon": "code"},
+     {"label": "Workflows and events", "icon": "sync"},
+     {"label": "Cloud and data", "icon": "database"},
+     {"label": "AI and agents", "icon": "robot"},
+     {"label": "Security and compliance", "icon": "lock"}],
     [{"label": "Discovery and architecture", "sub": "the real problem, the right design", "icon": "search"},
      {"label": "Build and integrate", "sub": "secure, tested, documented", "icon": "gear"},
      {"label": "Deploy AI with controls", "sub": "evals, guardrails, a person in the loop", "icon": "robot"}],

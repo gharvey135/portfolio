@@ -189,7 +189,7 @@ function renderBoard(){
   note += `Headcount at ${hc}, ` + (hc > 40 ? 'above plan: flag hiring pace.' : 'in line with plan.');
   document.getElementById('bd-narrative').textContent = note;
 }
-renderBoard();
+if (document.getElementById('bd-arr')) renderBoard();
 function extractActions(){
   const text = document.getElementById('mtg-input').value;
   const sentences = text.split(/(?<=[.!?])\s+/).filter(s=>s.trim());

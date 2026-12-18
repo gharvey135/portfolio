@@ -67,7 +67,22 @@
 .wp-hl-i{width:54px;height:54px;margin:22px auto 0;border-radius:16px;display:grid;place-items:center;
   border:1px solid rgba(var(--glow),.35);background:rgba(var(--glow),.1);color:rgb(var(--glow));
   box-shadow:0 0 40px -6px rgba(var(--glow),.45)}
-.wp-hl-i svg{width:24px;height:24px}
+.wp-hl-i svg{width:24px;height:24px;animation:wp-spin 6s linear infinite}
+.wp-hl-i{position:relative;cursor:default;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.wp-hl-i::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;
+  background:conic-gradient(from var(--wp-a),transparent 0 70%,rgb(var(--glow)) 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:wp-orbit 2.8s linear infinite}
+.wp-hl-i::after{content:"";position:absolute;inset:-10px;border-radius:22px;border:1px solid rgba(var(--glow),.35);
+  animation:wp-pulse 2.8s var(--ease) infinite}
+.wp-hl-i:hover{transform:scale(1.08);box-shadow:0 0 60px -4px rgba(var(--glow),.7)}
+.wp-hl-i:hover svg{animation-duration:1.6s}
+.wp-hl-i:hover::before{animation-duration:1s}
+@property --wp-a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes wp-spin{to{transform:rotate(360deg)}}
+@keyframes wp-orbit{to{--wp-a:360deg}}
+@keyframes wp-pulse{0%{opacity:.7;transform:scale(.92)}70%,100%{opacity:0;transform:scale(1.18)}}
+@media (prefers-reduced-motion:reduce){.wp-hl-i svg,.wp-hl-i::before,.wp-hl-i::after{animation:none}}
 .wp-hl-s{margin:22px auto 0;max-width:30ch;font-size:clamp(1.4rem,3vw,2.05rem);line-height:1.25;letter-spacing:-.03em;color:#fff;font-weight:600}
 .wp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:44px;text-align:left}
 .wp-card{position:relative;padding:22px 22px 20px;border-radius:16px;border:1px solid var(--line);
@@ -132,9 +147,9 @@
   <div class="wp-eye">Public version of a production tool &middot; Built Sep 2026</div>
   <h1>Which tables hit their minimum</h1>
   <p class="wp-sub">A nightly report that adds up what every table spent across all its checks, so a venue can prove which tables cleared their spend minimum.</p>
-  <div class="wp-cta"><a class="wp-btn pri" href="https://gharvey135.github.io/venue-table-spend-demo/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.3"/><path d="M1.8 8h12.4M8 1.7c1.8 1.9 2.6 4 2.6 6.3S9.8 12.4 8 14.3C6.2 12.4 5.4 10.3 5.4 8S6.2 3.6 8 1.7z"/></svg>See the demo</a><a class="wp-btn" href="https://github.com/gharvey135/venue-table-spend-demo" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5"/></svg>View the code</a><a class="wp-btn" href="https://github.com/gharvey135/venue-table-spend-demo/blob/main/docs/case-study.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.5 1.8H4.3a1 1 0 0 0-1 1v10.4a1 1 0 0 0 1 1h7.4a1 1 0 0 0 1-1V5z"/><path d="M9.5 1.8V5h3.2M5.6 8.2h4.8M5.6 10.8h4.8"/></svg>Read the case study</a></div>
+  <div class="wp-cta"><a class="wp-btn pri" href="https://github.com/gharvey135/venue-table-spend-demo" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5"/></svg>View the code</a><a class="wp-btn" href="https://github.com/gharvey135/venue-table-spend-demo/blob/main/docs/case-study.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.5 1.8H4.3a1 1 0 0 0-1 1v10.4a1 1 0 0 0 1 1h7.4a1 1 0 0 0 1-1V5z"/><path d="M9.5 1.8V5h3.2M5.6 8.2h4.8M5.6 10.8h4.8"/></svg>Read the case study</a></div>
   <div class="wp-shot">
-    <div class="wp-bar"><i></i><i></i><i></i><span class="wp-url">gharvey135.github.io/venue-table-spend-demo</span></div>
+    <div class="wp-bar"><i></i><i></i><i></i><span class="wp-url">Table minimums · Demo Venue</span></div>
     <img src="/assets/shots/venue-spend-demo-hero.jpg" alt="Which tables hit their minimum" width="1050" height="720" fetchpriority="high">
     <span class="wp-badge">Synthetic night</span>
   </div>
@@ -146,7 +161,7 @@
     <div><div class="wp-k">Stack</div><div class="wp-stack"><span>Python</span><span>Toast API</span><span>pytest</span><span>GitHub Pages</span></div></div>
     <div><div class="wp-k">Status</div><p class="wp-v">Public demo on a generated night. The same logic runs live at The Lobby.</p></div>
   </aside>
-  <div class="wp-ov"><h2>Overview</h2><p>Bottle-service tables agree to spend a minimum. Toast, the point-of-sale system, keeps the money on the check and the table one level up on the order, so its sales screens and exports never show what a whole table spent. Nobody could check who had cleared their minimum.</p><p>This walks every order, check and item for one business date, groups them by table, drops voided records and declined payments, and reports each table's spend against its minimum along with what it ordered.</p><p>It runs against a generated night that reproduces every edge case from the real venue: tables moved mid-night, split checks, a voided payment beside a captured one, and a check still open. It needs no credentials, and 41 tests pin the behaviour.</p></div>
+  <div class="wp-ov"><h2>Overview</h2><p>Toast, the point-of-sale system, keeps the money on the check and the table one level up on the order, so its sales screens and exports never show what a whole table spent. Nobody could check who had cleared their minimum.</p><p>This walks every order, check and item for one business date, groups them by table, drops voided records and declined payments, and reports each table's spend against its minimum along with what it ordered.</p><p>It runs against a generated night that reproduces every edge case from the real venue: tables moved mid-night, split checks, a voided payment beside a captured one, and a check still open. It needs no credentials, and 41 tests pin the behaviour.</p></div>
 </div></section>
 
 <section class="wp-sec wp-hl"><div class="wrap">
@@ -157,10 +172,6 @@
   
 </div></section>
 
-<section class="wp-sec"><div class="wrap wp-two">
-  <aside class="wp-facts"><div><div class="wp-k">Try it</div></div></aside>
-  <div><p class="wp-try">The demo is the report for one generated night. Switch the spend basis to see how each table's total changes. The repo produces the same report from a clean clone, with no Toast account.</p></div>
-</div></section>
 
 
 

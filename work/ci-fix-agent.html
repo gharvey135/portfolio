@@ -67,7 +67,22 @@
 .wp-hl-i{width:54px;height:54px;margin:22px auto 0;border-radius:16px;display:grid;place-items:center;
   border:1px solid rgba(var(--glow),.35);background:rgba(var(--glow),.1);color:rgb(var(--glow));
   box-shadow:0 0 40px -6px rgba(var(--glow),.45)}
-.wp-hl-i svg{width:24px;height:24px}
+.wp-hl-i svg{width:24px;height:24px;animation:wp-spin 6s linear infinite}
+.wp-hl-i{position:relative;cursor:default;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.wp-hl-i::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;
+  background:conic-gradient(from var(--wp-a),transparent 0 70%,rgb(var(--glow)) 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:wp-orbit 2.8s linear infinite}
+.wp-hl-i::after{content:"";position:absolute;inset:-10px;border-radius:22px;border:1px solid rgba(var(--glow),.35);
+  animation:wp-pulse 2.8s var(--ease) infinite}
+.wp-hl-i:hover{transform:scale(1.08);box-shadow:0 0 60px -4px rgba(var(--glow),.7)}
+.wp-hl-i:hover svg{animation-duration:1.6s}
+.wp-hl-i:hover::before{animation-duration:1s}
+@property --wp-a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes wp-spin{to{transform:rotate(360deg)}}
+@keyframes wp-orbit{to{--wp-a:360deg}}
+@keyframes wp-pulse{0%{opacity:.7;transform:scale(.92)}70%,100%{opacity:0;transform:scale(1.18)}}
+@media (prefers-reduced-motion:reduce){.wp-hl-i svg,.wp-hl-i::before,.wp-hl-i::after{animation:none}}
 .wp-hl-s{margin:22px auto 0;max-width:30ch;font-size:clamp(1.4rem,3vw,2.05rem);line-height:1.25;letter-spacing:-.03em;color:#fff;font-weight:600}
 .wp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:44px;text-align:left}
 .wp-card{position:relative;padding:22px 22px 20px;border-radius:16px;border:1px solid var(--line);
@@ -157,10 +172,6 @@
   
 </div></section>
 
-<section class="wp-sec"><div class="wrap wp-two">
-  <aside class="wp-facts"><div><div class="wp-k">Try it</div></div></aside>
-  <div><p class="wp-try">Read the agent's real output: a CI log carrying planted secrets and an injected instruction, the one-line fix and pull request it wrote, and a case where it declined to patch and asked for a decision instead. The repo runs offline from a clean clone with a scripted model and no API key.</p></div>
-</div></section>
 
 
 

@@ -100,3 +100,14 @@ h3.ai-gt{margin:0;font-size:1.15rem;letter-spacing:-.02em;color:#fff;font-weight
 .runit-p{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--tx-3)}
 .runit-p a{color:var(--accent);text-decoration:none}
 .runit-p a:hover{text-decoration:underline}
+
+.start{padding:8px 0 40px}
+.start-h{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.start-g{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.start-c{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--surface);text-decoration:none;transition:border-color .25s var(--ease),transform .25s var(--ease)}
+.start-c:hover{border-color:rgba(240,180,41,.45);transform:translateY(-2px)}
+.start-k{font:11px var(--mono);color:var(--tx-3);text-transform:uppercase;letter-spacing:.06em}
+.start-c b{font-size:16px;color:var(--tx)}
+.start-c span:not(.start-k){font-size:14px;color:var(--tx-2);line-height:1.55}
+.start-c i{font-style:normal;margin-top:auto;padding-top:6px;font-size:13px;color:var(--accent)}
+@media (max-width:860px){.start-g{grid-template-columns:1fr}}

@@ -291,7 +291,7 @@ HERO_MAP = flow({
      {"label": "Build and integrate", "sub": "secure, tested, documented", "icon": "gear"},
      {"label": "Deploy AI with controls", "sub": "evals, guardrails, a person in the loop", "icon": "robot"},
      {"label": "Launch and drive adoption", "sub": "rollout, training, measuring what changed", "icon": "chart"}],
-    [{"label": "Distributed systems, connected", "sub": "in sync across tools, locations and teams as the business scales", "icon": "sync"},
+    [{"label": "Systems connected", "sub": "in sync across tools, locations and teams as the business scales", "icon": "sync"},
      {"label": "Ready for security review", "sub": "access, audit and data handling built in", "icon": "alert"},
      {"label": "A team that can own it", "sub": "runbooks, monitoring, handoff", "icon": "person"},
      {"label": "Results the business can measure", "sub": "time saved, manual work removed, adoption tracked", "icon": "check"}],
@@ -336,10 +336,10 @@ page = f'''<!doctype html>
 <header class="hero"><div class="wrap">
   <div class="hero-txt" data-rv>
   <div class="avi"><img src="/assets/avatar.jpg" alt="Georgia Harvey" width="240" height="240" fetchpriority="high"></div>
-  <div class="eyebrow"><span class="wave" role="img" aria-label="waving hand">&#128075;</span>Hi y&#8217;all, I am</div>
+  <div class="eyebrow"><span class="wave" role="img" aria-label="waving hand">&#128075;</span>&nbsp;Hi y&#8217;all, I am</div>
   <h1 class="name">Georgia</h1>
   <p class="lede">I connect what the business needs with what the technology can do, <em>and deliver the solution that bridges them</em>.</p>
-  <p class="sub">Eight years of connecting systems, building the pieces that make them work together, and connecting the dots on client solutions that are forward looking, not just short term. Most builds start with a working prototype you can try, and the sections beneath it show what it does and how it works.</p>
+  <p class="sub">Eight years of integrating systems, building the pieces that make them work together, and connecting the dots on client solutions that are forward looking, not just short term. Most builds start with a working prototype you can try, and the sections beneath it show what it does and how it works.</p>
   <div class="links">
     <a class="lk primary" href="mailto:gharvey135@gmail.com">{MAIL}gharvey135@gmail.com</a>
     <a class="lk" href="https://github.com/gharvey135" target="_blank" rel="noopener">{ICON["code"]}GitHub</a>
@@ -347,8 +347,16 @@ page = f'''<!doctype html>
   </div>
   </div>
   <div class="hero-vis" data-rv>{HERO_MAP}</div>
-  <ol class="stages" data-rv>{stages}</ol>
 </div></header>
+
+<section class="start"><div class="wrap">
+  <div class="start-h" data-rv>Short on time? Start here</div>
+  <div class="start-g">
+    <a class="start-c" data-rv href="/work/lobby-booking"><span class="start-k">In production</span><b>Table booking page</b><span>A live booking system guests use at a venue I co-own, synced to its reservation platform in real time.</span><i>Open the project →</i></a>
+    <a class="start-c" data-rv href="/work/ci-fix-agent"><span class="start-k">AI agent</span><b>ci-fix-agent</b><span>Proposes tested fixes for failing CI builds, with guardrails on what it may touch. 10 of 10 fixable cases solved.</span><i>Open the project →</i></a>
+    <a class="start-c" data-rv href="#b-geolocation-radius-validation"><span class="start-k">Client delivery</span><b>Location filter validation</b><span>Proved a news API's radius filter correct before launch to 150+ enterprise clients. Related support tickets down 24.7%.</span><i>Read the case →</i></a>
+  </div>
+</div></section>
 
 <div class="bar"><div class="bar-in">
   <nav class="nav">{nav}</nav>
@@ -367,7 +375,7 @@ page = f'''<!doctype html>
     <a class="lk" href="https://github.com/gharvey135" target="_blank" rel="noopener">{ICON["code"]}github.com/gharvey135</a>
     <a class="lk" href="https://www.linkedin.com/in/georgia-harvey/" target="_blank" rel="noopener">{LI}LinkedIn</a>
   </div>
-  <div class="foot-b"><span>Georgia Harvey, Austin TX</span><span>Built by hand. No template.</span></div>
+  <div class="foot-b"><span>Georgia Harvey, Austin TX</span><span>Designed and built from scratch.</span></div>
 </div></footer>
 
 <script>{js}</script>

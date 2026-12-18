@@ -1,5 +1,5 @@
 import json, re, html
-from venues import VENUES, REPOS, AI_BUILDS, AI_GROUPS, LOBBY_PROJECTS, VENUE_PROJECTS
+from venues import VENUES, REPOS, AI_BUILDS, AI_GROUPS, PLATFORM_BUILDS, LOBBY_PROJECTS, VENUE_PROJECTS
 from flow import flow
 from diagrams_v2 import DGM, SHOTS
 
@@ -179,10 +179,14 @@ RUNIT = [
   "Audit logs record who did what and cannot be quietly edited. Changes go through review and CI, reconciliation proves the numbers are complete, and every system ships with a runbook and an incident plan so the customer's team can own it.",
   ["Audit logging", "Change management", "Incident response", "Runbooks and handoff"]),
 ]
+RUNIT_PROOF = {'Identity and access': ['enterprise-sso-rbac'], 'Secrets and data protection': ['agent-tool-gateway', 'llm-gateway'], 'Controls for AI in production': ['agent-tool-gateway', 'guest-inbox-routing-evals'], 'Reliability': ['sla-escalation-engine', 'llm-gateway', 'api-gateway-middleware'], 'Audit, change control and handoff': ['enterprise-sso-rbac', 'ci-fix-agent']}
 def _runit(t, d, chips):
     c = ''.join(f'<span>{x}</span>' for x in chips)
+    p = RUNIT_PROOF.get(t, [])
+    pr = ('<div class="runit-p">See it in: ' + ' · '.join(
+          f'<a href="https://github.com/gharvey135/{n}" target="_blank" rel="noopener">{n}</a>' for n in p) + '</div>') if p else ''
     return (f'<div class="repo runit" data-rv><div class="repo-n">{t}</div>'
-            f'<p class="repo-d">{d}</p><div class="runit-c">{c}</div></div>')
+            f'<p class="repo-d">{d}</p><div class="runit-c">{c}</div>{pr}</div>')
 
 RUNIT_SEC = f'''
 <section class="sec" id="runit"><div class="wrap">
@@ -225,6 +229,15 @@ AI_SEC = f'''
   </div>
   {_groups}
 </div></section>'''
+PLATFORM_SEC = f'''
+<section class="sec" id="platform"><div class="wrap">
+  <div class="sec-head" data-rv>
+    <div class="sec-tag">Platform and reliability<span>{len(PLATFORM_BUILDS)}</span></div>
+    <h2>The services underneath</h2>
+    <p class="sec-note">Builds that keep shared systems running: company sign-in and permissions, background work that survives restarts and retries, and an API many customers can share without slowing each other down.</p>
+  </div>
+  <div class="repos ai-repos">{"".join(_ai_card(b) for b in PLATFORM_BUILDS)}</div>
+</div></section>'''
 FEATURES = ('<p class="sub-h">Live at The Lobby Social Bar. Open one for the full story.</p>'
             '<div class="pjs">' + ''.join(project_card(p) for p in LOBBY_PROJECTS) + '</div>'
             '<p class="sub-h">Reporting and compliance behind both venues</p>'
@@ -243,7 +256,7 @@ for sid, eyebrow, title, note, cards in SECTIONS:
   </div>{lead}
   {grid}
 </div></section>'''
-    if sid == "production": secs += AI_SEC
+    if sid == "production": secs += AI_SEC + PLATFORM_SEC
 
 repos = ''.join(
   f'''<a class="repo" data-rv href="https://github.com/gharvey135/{n}" target="_blank" rel="noopener">
@@ -260,7 +273,7 @@ secs += f'''
   <div class="repos">{repos}</div>
 </div></section>''' + RUNIT_SEC
 
-NAV = [("production","systems I run"),("ai","AI builds"),("clients","client delivery"),
+NAV = [("production","systems I run"),("ai","AI builds"),("platform","platform"),("clients","client delivery"),
        ("solutions","internal tools"),("personal","side builds"),
        ("code","open source"),("runit","security")]
 nav = ''.join(f'<a href="#{i}">{l}</a>' for i, l in NAV)
@@ -276,10 +289,12 @@ HERO_MAP = flow({
      {"label": "Security and compliance", "icon": "lock"}],
     [{"label": "Discovery and architecture", "sub": "the real problem, the right design", "icon": "search"},
      {"label": "Build and integrate", "sub": "secure, tested, documented", "icon": "gear"},
-     {"label": "Deploy AI with controls", "sub": "evals, guardrails, a person in the loop", "icon": "robot"}],
+     {"label": "Deploy AI with controls", "sub": "evals, guardrails, a person in the loop", "icon": "robot"},
+     {"label": "Launch and drive adoption", "sub": "rollout, training, measuring what changed", "icon": "chart"}],
     [{"label": "Distributed systems, connected", "sub": "in sync across tools, locations and teams as the business scales", "icon": "sync"},
      {"label": "Ready for security review", "sub": "access, audit and data handling built in", "icon": "alert"},
-     {"label": "A team that can own it", "sub": "runbooks, monitoring, handoff", "icon": "person"}],
+     {"label": "A team that can own it", "sub": "runbooks, monitoring, handoff", "icon": "person"},
+     {"label": "Results the business can measure", "sub": "time saved, manual work removed, adoption tracked", "icon": "check"}],
   ],
   "caption": "The shape of most of my work, whatever the stack",
 })
@@ -323,7 +338,7 @@ page = f'''<!doctype html>
   <div class="avi"><img src="/assets/avatar.jpg" alt="Georgia Harvey" width="240" height="240" fetchpriority="high"></div>
   <div class="eyebrow"><span class="wave" role="img" aria-label="waving hand">&#128075;</span>Hi y&#8217;all, I am</div>
   <h1 class="name">Georgia</h1>
-  <p class="lede">I sit between the people with the problem and the systems that could solve it, and <em>I build the part in the middle</em>.</p>
+  <p class="lede">I sit between a business and the systems it runs on, and <em>I deliver the part that connects them</em>.</p>
   <p class="sub">Eight years of connecting systems, building the pieces that make them work together, and connecting the dots on client solutions that are forward looking, not just short term. Most builds start with a working prototype you can try, and the sections beneath it show what it does and how it works.</p>
   <div class="links">
     <a class="lk primary" href="mailto:gharvey135@gmail.com">{MAIL}gharvey135@gmail.com</a>

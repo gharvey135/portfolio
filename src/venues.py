@@ -59,7 +59,7 @@ AI_GROUPS = [
    how="Read-only tools over reconciled reservation and point-of-sale data. It knows a 1:30am check belongs to the previous night, explains why a reservation was matched to a check, and says when it has no data instead of returning zeros.",
    lang="TypeScript", proof="79 tests"),
  ]),
- ("Evals", "Measuring whether the AI is good enough, before and after every change", [
+ ("Evals and guardrails", "Measuring whether the AI is good enough, and controlling what it is allowed to do", [
   dict(n="guest-inbox-routing-evals", kind="Eval set",
    what="Tests whether Claude sends each guest message to the right team, and never misses a safety issue.",
    how="50 realistic messages, each with the correct answer and the reason, a written definition of what counts as correct, and a runner that scores a prompt three times. It showed the first prompt catching 87% of urgent safety messages, the fix reaching 100%, and a later prompt change that made results worse, so it was fixed before shipping.",
@@ -68,8 +68,6 @@ AI_GROUPS = [
    what="Decides which Claude model should run a production job, with data instead of opinion.",
    how="Runs Haiku, Sonnet and Opus on the same 50 labelled messages, three times each, and compares accuracy, speed, cost and safety. A written rule picks the cheapest model that passes every safety check in every run. It chose Haiku, and notes that the test set is now too easy to tell the models apart.",
    lang="Python", proof="61 tests, 450 real model calls"),
- ]),
- ("Controls and platform", "The security and infrastructure that let AI run in production", [
   dict(n="agent-tool-gateway", kind="Security gateway for AI agents",
    what="Lets an AI agent act on business systems, such as a CRM or payments, without ever holding their API keys.",
    how="Every call goes through the gateway. It checks who the agent is acting for, validates the arguments, applies a policy file a security reviewer can read, queues risky actions for a person to approve, removes personal data from responses, and writes an audit log that shows if anyone edits it.",
@@ -78,6 +76,10 @@ AI_GROUPS = [
    what="One endpoint every team uses to call AI models, so keys, outages and spend are managed in one place.",
    how="Teams get their own gateway key instead of the provider's. The gateway routes each request, falls back to another provider when one fails, caches repeated requests, tracks usage per team and enforces each team's budget. In a simulated outage of the main provider it still answered 87% of requests; calling the provider directly answered none.",
    lang="Python", proof="89 tests"),
+ ]),
+]
+# Platform builds that are not about AI: sign-in, workflows that keep running, shared APIs.
+PLATFORM_BUILDS = [
   dict(n="enterprise-sso-rbac", kind="Single sign-on and access control",
    what="Adds company sign-in and role-based permissions to an internal app shared by two business units.",
    how="Supports OIDC and SAML 2.0 sign-in, takes roles from groups IT already manages, denies anything not explicitly allowed, keeps each unit's data separate, and logs every access decision in a way that shows edits. 70 of the tests simulate specific attacks.",
@@ -90,7 +92,6 @@ AI_GROUPS = [
    what="Stops one heavy customer from slowing a shared API for everyone, and lets the API change without breaking anyone.",
    how="Rate limits and monthly quotas per customer plan, enforced consistently across servers. Old API versions keep working through translation, return standard deprecation warnings, and a report lists which customers still call them and who to contact before they are switched off.",
    lang="TypeScript", proof="65 tests"),
- ]),
 ]
 AI_BUILDS = [b for _, _, g in AI_GROUPS for b in g]
 

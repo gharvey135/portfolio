@@ -338,7 +338,7 @@ page = f'''<!doctype html>
   <div class="avi"><img src="/assets/avatar.jpg" alt="Georgia Harvey" width="240" height="240" fetchpriority="high"></div>
   <div class="eyebrow"><span class="wave" role="img" aria-label="waving hand">&#128075;</span>Hi y&#8217;all, I am</div>
   <h1 class="name">Georgia</h1>
-  <p class="lede">I sit between a business and the systems it runs on, and <em>I deliver the part that connects them</em>.</p>
+  <p class="lede">I connect what the business needs with what the technology can do, <em>and deliver the solution that bridges them</em>.</p>
   <p class="sub">Eight years of connecting systems, building the pieces that make them work together, and connecting the dots on client solutions that are forward looking, not just short term. Most builds start with a working prototype you can try, and the sections beneath it show what it does and how it works.</p>
   <div class="links">
     <a class="lk primary" href="mailto:gharvey135@gmail.com">{MAIL}gharvey135@gmail.com</a>
